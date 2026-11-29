@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AVAYA Engineering Consultancy | Architecture, Naksa Pass, 3D Renders &amp; Valuation — Nuwakot</title>
+  <meta name="description" content="AVAYA Engineering Consultancy in Bidur-6, Nuwakot, Nepal. NEC-affiliated civil &amp; architectural consultancy for Municipal Building Drawing (Naksa Pass), Property Valuation, Construction Supervision, 3D Exterior/Interior Rendering, and Cost Estimation / BOQ." />
+
+  <!-- Fonts: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (CAD/BOQ specs) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            paper: {
+              DEFAULT: '#F9F9F7',
+              warm: '#F3F2EE',
+              card: '#FFFFFF',
+            },
+            navy: {
+              950: '#081629',
+              900: '#0D223B',
+              800: '#16385E',
+              700: '#1F4B7A',
+            },
+            brass: {
+              400: '#D9B462',
+              500: '#C59B43',
+              600: '#A67C2E',
+            },
+            slatecad: {
+              50: '#F1F5F9',
+              200: '#CBD5E1',
+              500: '#64748B',
+              700: '#334155',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --paper: #F9F9F7;
+      --navy-deep: #0D223B;
+      --navy-steel: #16385E;
+      --brass: #C59B43;
+      --cad-bg: #08182C;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: #0F172A;
+    }
+
+    /* Subtle architectural drafting hairlines */
+    .drafting-paper {
+      background-color: #F9F9F7;
+      background-image:
+        linear-gradient(to right, rgba(13, 34, 59, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(13, 34, 59, 0.035) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .cad-blueprint-surface {
+      background-color: #08182C;
+      background-image:
+        linear-gradient(to right, rgba(148, 197, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 197, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to right, rgba(148, 197, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 197, 255, 0.025) 1px, transparent 1px);
+      background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px;
+    }
+
+    /* Anchor offset for sticky navbar */
+    section[id], div[id="credentials"] {
+      scroll-margin-top: 96px;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Form highlight pulse */
+    @keyframes selectPulse {
+      0% { box-shadow: 0 0 0 0 rgba(197, 155, 67, 0.55); border-color: #C59B43; }
+      75% { box-shadow: 0 0 0 10px rgba(197, 155, 67, 0); border-color: #16385E; }
+      100% { box-shadow: 0 0 0 0 rgba(197, 155, 67, 0); }
+    }
+    .highlight-pulse {
+      animation: selectPulse 1.15s ease-out;
+    }
+
+    /* Preserve attached logo exact 1024:764 aspect ratio without distortion */
+    .avaya-logo-img {
+      aspect-ratio: 1024 / 764;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* CAD Layer toggles */
+    .cad-hidden {
+      opacity: 0 !important;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden selection:bg-navy-800 selection:text-white">
+
+  <!-- Toast Feedback -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-navy-900 text-white border-l-4 border-brass-500 px-4 py-3 rounded-lg shadow-2xl flex items-center gap-3 text-sm font-medium">
+      <svg class="w-4 h-4 text-brass-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOP STUDIO UTILITY STRIP
+       ========================================================= -->
+  <div class="bg-navy-950 text-slate-300 border-b border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <span class="inline-flex items-center gap-1.5 font-medium text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-brass-500"></span>
+          Bidur-6, Nuwakot, Bagmati Province, Nepal
+        </span>
+        <span class="hidden sm:inline text-slate-500">|</span>
+        <span class="hidden sm:inline font-mono text-[11px] tracking-wide text-slate-300">NEC AFFILIATED &bull; NBC 105:2020 COMPLIANT</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="hidden md:inline text-slate-400">Sun &ndash; Fri: 10:00 AM &ndash; 5:00 PM</span>
+        <a href="mailto:ava.eng.cons@gmail.com" class="font-mono text-brass-400 hover:text-white transition-colors">ava.eng.cons@gmail.com</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY NAVIGATION BAR (Uses attached logo at exact aspect)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#F9F9F7]/95 backdrop-blur-md border-b border-slate-200/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-[76px] sm:h-[92px]">
+        <!-- Attached Logo Lockup (1024x764 ratio strictly preserved) -->
+        <a href="#top" class="flex items-center py-1.5 focus:outline-none rounded-lg group" aria-label="AVAYA Engineering Consultancy Home">
+          <img
+            src="assets/avaya-logo.jpg"
+            alt="AVAYA Engineering Consultancy Logo"
+            width="1024"
+            height="764"
+            class="avaya-logo-img h-16 sm:h-[76px] transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7" aria-label="Primary Navigation">
+          <a href="#services" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">Services</a>
+          <a href="#plans" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">Building Plans</a>
+          <a href="#renders" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">3D Renders</a>
+          <a href="#boq-process" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">BOQ &amp; Process</a>
+          <a href="#about" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">About</a>
+          <a href="#contact" class="text-sm font-semibold text-slate-700 hover:text-navy-900 transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- Primary CTA & Mobile Trigger -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm px-5 py-2.5 rounded-lg border-b-2 border-brass-500 shadow-sm transition-all">
+            <span>Book Consultation</span>
+            <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" class="lg:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-navy-900 hover:bg-slate-200/70 focus:outline-none focus:ring-2 focus:ring-navy-800" aria-label="Toggle Menu">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#F9F9F7] border-t border-slate-200 px-4 pt-3 pb-5 shadow-lg">
+      <div class="flex flex-col space-y-1">
+        <a href="#services" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">Services</a>
+        <a href="#plans" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">Sample Building Plans</a>
+        <a href="#renders" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">3D Model Renders</a>
+        <a href="#boq-process" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">BOQ &amp; Process</a>
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">About Consultancy</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-semibold text-slate-800 hover:bg-white">Contact</a>
+        <div class="pt-2">
+          <a href="#contact" class="mobile-nav-link w-full flex items-center justify-center bg-navy-900 text-white font-display font-bold text-sm px-5 py-3 rounded-lg border-b-2 border-brass-500">
+            Book Consultation
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       1. EDITORIAL ARCHITECTURAL HERO SECTION
+       ========================================================= -->
+  <section id="top" class="relative drafting-paper border-b border-slate-200/90 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Editorial Pitch (6 cols) -->
+        <div class="lg:col-span-6">
+          <div class="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-white border border-slate-200 shadow-sm mb-6">
+            <span class="w-2 h-2 rounded-full bg-brass-500"></span>
+            <span class="font-mono text-[11px] font-semibold uppercase tracking-wider text-navy-800">
+              Naksa Pass &bull; 3D Visualization &bull; BOQ &bull; Valuation
+            </span>
+          </div>
+
+          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[50px] text-navy-900 tracking-tight leading-[1.1] mb-5">
+            Engineered for Seismic Safety. Visualized Before You Build.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-8 max-w-xl">
+            Serving homeowners, developers, and commercial banks across <strong class="text-navy-900 font-semibold">Bidur-6 &amp; Nuwakot</strong>. From municipal building drawings and detailed BOQ cost estimates to photorealistic 3D renders, certified valuations, and site supervision.
+          </p>
+
+          <!-- CTAs -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 mb-10">
+            <a href="#plans" class="inline-flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl border-b-2 border-brass-500 shadow-md transition-all">
+              <span>Inspect Plans &amp; 3D Renders</span>
+              <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a href="#contact" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-slate-50 text-navy-900 border border-slate-300 font-display font-bold text-sm sm:text-base px-6 py-3.5 rounded-xl transition-all">
+              <span>Request Project Quote</span>
+            </a>
+          </div>
+
+          <!-- 3 Compact Engineering Pillar Metrics -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/90">
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">5 Core</div>
+              <div class="text-xs text-slate-600 mt-0.5">Engineering &amp; Design Services</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">NBC 105</div>
+              <div class="text-xs text-slate-600 mt-0.5">Seismic Safety Standard</div>
+            </div>
+            <div>
+              <div class="font-display font-extrabold text-xl sm:text-2xl text-navy-900">NEC &amp; Bank</div>
+              <div class="text-xs text-slate-600 mt-0.5">Registered &amp; Valuation Ready</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Architectural Dossier Frame (6 cols) -->
+        <div class="lg:col-span-6 relative">
+          <div class="relative bg-white p-3 sm:p-4 rounded-2xl border border-slate-200 shadow-xl">
+            <!-- Corner CAD Drafting Marks -->
+            <div class="absolute -top-2 -left-2 w-5 h-5 border-t-2 border-l-2 border-navy-800"></div>
+            <div class="absolute -top-2 -right-2 w-5 h-5 border-t-2 border-r-2 border-navy-800"></div>
+            <div class="absolute -bottom-2 -left-2 w-5 h-5 border-b-2 border-l-2 border-brass-500"></div>
+            <div class="absolute -bottom-2 -right-2 w-5 h-5 border-b-2 border-r-2 border-brass-500"></div>
+
+            <!-- Featured 3D Exterior Render -->
+            <div class="relative rounded-xl overflow-hidden bg-navy-950 aspect-[16/9]">
+              <img
+                src="assets/render-residential-exterior.jpg"
+                alt="Sample 3D Exterior Render of a 2.5-Storey Contemporary Residence in Nuwakot"
+                width="1376"
+                height="768"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-950/80 via-transparent to-transparent"></div>
+              <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-navy-950/85 backdrop-blur-sm text-white px-2.5 py-1 rounded text-[11px] font-mono border border-white/15">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-400"></span>
+                3D EXTERIOR VISUALIZATION &bull; NUWAKOT
+              </div>
+              <div class="absolute bottom-3 left-3 right-3 flex flex-wrap items-end justify-between gap-2 text-white">
+                <div>
+                  <p class="font-display font-bold text-sm sm:text-base">Sample 2.5-Storey Residence</p>
+                  <p class="text-[11px] text-slate-300 font-mono">RCC Frame &bull; Plinth 1,380 sq.ft &bull; Total 2,670 sq.ft</p>
+                </div>
+                <a href="#plans" class="inline-flex items-center gap-1.5 bg-brass-500 hover:bg-brass-400 text-navy-950 font-display font-bold text-xs px-3 py-1.5 rounded-md transition-colors">
+                  <span>View Floor Plans</span>
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <!-- Bottom Technical Dossier Strip -->
+            <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-3 gap-2 text-center sm:text-left">
+              <div class="px-2">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">Drawing Set</span>
+                <span class="font-display font-bold text-xs text-navy-900">Naksa Pass + Structural</span>
+              </div>
+              <div class="px-2 border-x border-slate-100">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">3D Output</span>
+                <span class="font-display font-bold text-xs text-navy-900">Exterior, Interior &amp; BIM</span>
+              </div>
+              <div class="px-2">
+                <span class="block font-mono text-[10px] uppercase tracking-wider text-slate-400">Estimation</span>
+                <span class="font-display font-bold text-xs text-navy-900">Itemized BOQ &amp; Rates</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. CORE & EXPANDED SERVICES (5-DISCIPLINE BENTO GRID)
+       ========================================================= -->
+  <section id="services" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-3">
+            <span class="w-6 h-0.5 bg-brass-500"></span>
+            <span>Engineering &amp; Advisory Scope</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 tracking-tight">
+            Five Integrated Disciplines Under One Roof
+          </h2>
+        </div>
+        <p class="text-sm sm:text-base text-slate-600 max-w-md">
+          Complete technical delivery from initial land measurement and 3D concept design to municipal approval, cost BOQ, valuation, and site supervision.
+        </p>
+      </div>
+
+      <!-- Bento Grid: Top Row (2 Featured Wide Cards) + Bottom Row (3 Cards) -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6 reveal">
+
+        <!-- 01. Municipal Building Drawing / Naksa Pass (3 cols) -->
+        <article class="lg:col-span-3 bg-paper rounded-2xl border border-slate-200 p-7 flex flex-col justify-between hover:border-navy-800 hover:shadow-lg transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-white">01 &bull; NAKSA PASS</span>
+              <div class="w-11 h-11 rounded-xl bg-white border border-slate-200 text-navy-800 group-hover:bg-navy-900 group-hover:text-brass-400 transition-colors flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-navy-900 mb-2.5">
+              Municipal Building Drawing / Naksa Pass
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5">
+              Complete architectural and structural permit drafting sets engineered for smooth municipal Naksa Pass approval in Bidur Municipality and across Nuwakot.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-700 mb-6">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+                <span>Architectural floor plans, elevations, sections &amp; site plans</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+                <span>NBC 105 / 205 seismic structural analysis &amp; reinforcement detailing</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+                <span>Municipal permit documentation &amp; approval coordination</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-service="Municipal Building Drawing / Naksa Pass" class="service-select-btn w-full inline-flex items-center justify-between px-4 py-3 rounded-xl bg-white border border-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 text-navy-900 font-display font-bold text-sm transition-colors">
+            <span>Consult on Naksa Pass</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </article>
+
+        <!-- 02. 3D Exterior & Interior Rendering (3 cols - NEW) -->
+        <article class="lg:col-span-3 bg-navy-900 text-white rounded-2xl border border-navy-800 p-7 flex flex-col justify-between hover:shadow-xl transition-all relative overflow-hidden group">
+          <div class="absolute top-0 left-0 right-0 h-1 bg-brass-500"></div>
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-brass-500 text-navy-950">02 &bull; 3D RENDERING</span>
+              <div class="w-11 h-11 rounded-xl bg-navy-800 border border-white/15 text-brass-400 flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-xl text-white mb-2.5">
+              3D Exterior &amp; Interior Rendering
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-5">
+              Photorealistic 3D architectural visualization and BIM massing models so you can inspect facades, lighting, materials, and room ergonomics prior to excavation.
+            </p>
+            <ul class="space-y-2 text-sm text-slate-200 mb-6">
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-400 mt-2 shrink-0"></span>
+                <span>Photorealistic exterior daytime &amp; evening elevation perspectives</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-400 mt-2 shrink-0"></span>
+                <span>Interior 3D lighting, ceiling, kitchen &amp; staircase visualization</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-400 mt-2 shrink-0"></span>
+                <span>Isometric 3D BIM structural &amp; architectural cutaway models</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-service="3D Exterior / Interior Rendering" class="service-select-btn w-full inline-flex items-center justify-between px-4 py-3 rounded-xl bg-brass-500 hover:bg-brass-400 text-navy-950 font-display font-bold text-sm transition-colors">
+            <span>Request 3D Visualization</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </article>
+
+        <!-- 03. Cost Estimation / BOQ (2 cols - NEW) -->
+        <article class="lg:col-span-2 bg-paper rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-navy-800 hover:shadow-lg transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-brass-500/15 text-brass-600">03 &bull; BOQ &amp; COSTING</span>
+              <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-navy-800 group-hover:bg-navy-900 group-hover:text-brass-400 transition-colors flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">
+              Cost Estimation &amp; BOQ
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Detailed engineering Bill of Quantities (BOQ) and material takeoffs prepared to Nuwakot district market rates for budget certainty and bank loan sanctioning.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Item-wise civil, finishing &amp; MEP BOQ schedules</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Exact cement, TMT steel, sand &amp; brick quantity takeoff</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Home-loan &amp; contractor tender cost estimates</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-service="Cost Estimation / BOQ" class="service-select-btn w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 text-navy-900 font-display font-bold text-xs sm:text-sm transition-colors">
+            <span>Consult on BOQ</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </article>
+
+        <!-- 04. Property Valuation (2 cols) -->
+        <article class="lg:col-span-2 bg-paper rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-navy-800 hover:shadow-lg transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-slate-200/80 text-navy-900">04 &bull; VALUATION</span>
+              <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-navy-800 group-hover:bg-navy-900 group-hover:text-brass-400 transition-colors flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">
+              Property Valuation
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Objective, thoroughly documented real estate and collateral valuation reports accepted by commercial banks and financial institutions.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Land, residential &amp; commercial building valuation</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Fair market &amp; distress value assessment</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Site inspection &amp; cadastral verification reports</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-service="Property Valuation" class="service-select-btn w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 text-navy-900 font-display font-bold text-xs sm:text-sm transition-colors">
+            <span>Consult on Valuation</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </article>
+
+        <!-- 05. Construction Supervision (2 cols) -->
+        <article class="lg:col-span-2 md:col-span-2 bg-paper rounded-2xl border border-slate-200 p-6 flex flex-col justify-between hover:border-navy-800 hover:shadow-lg transition-all group">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="font-mono text-xs font-bold px-2.5 py-1 rounded bg-slate-200/80 text-navy-900">05 &bull; SUPERVISION</span>
+              <div class="w-10 h-10 rounded-lg bg-white border border-slate-200 text-navy-800 group-hover:bg-navy-900 group-hover:text-brass-400 transition-colors flex items-center justify-center">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                </svg>
+              </div>
+            </div>
+            <h3 class="font-display font-bold text-lg text-navy-900 mb-2">
+              Construction Supervision
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Hands-on field engineering oversight ensuring your structure is built strictly to approved Naksa Pass drawings and seismic rebar details.
+            </p>
+            <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6">
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Stage-wise site visits (footing, tie-beam, slab casting)</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Rebar lap, stirrup spacing &amp; concrete mix verification</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-1.5 shrink-0"></span>
+                <span>Municipal drawing compliance &amp; quality reporting</span>
+              </li>
+            </ul>
+          </div>
+          <button type="button" data-service="Construction Supervision" class="service-select-btn w-full inline-flex items-center justify-between px-4 py-2.5 rounded-xl bg-white border border-slate-200 hover:bg-navy-900 hover:text-white hover:border-navy-900 text-navy-900 font-display font-bold text-xs sm:text-sm transition-colors">
+            <span>Consult on Supervision</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. INTERACTIVE SAMPLE BUILDING PLANS & CAD BLUEPRINT VIEWER
+       ========================================================= -->
+  <section id="plans" class="py-16 sm:py-24 bg-navy-950 text-white border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Section Heading -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-400 mb-3">
+            <span class="w-6 h-0.5 bg-brass-500"></span>
+            <span>Sample Building Plan Set &bull; Naksa Pass Reference</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-white tracking-tight">
+            Interactive 2D Architectural &amp; Structural Plans
+          </h2>
+        </div>
+        <p class="text-sm text-slate-300 max-w-md">
+          Inspect our sample 2.5-storey residence drawings—matching the 3D exterior render—complete with NBC column grid, municipal setbacks, and footing schedules.
+        </p>
+      </div>
+
+      <!-- Drawing Controls Bar -->
+      <div class="bg-navy-900 border border-white/15 rounded-t-2xl p-4 flex flex-col lg:flex-row lg:items-center justify-between gap-4 reveal">
+        <!-- Sheet Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Building Plan Sheets">
+          <button type="button" data-sheet="ground" class="plan-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all bg-brass-500 text-navy-950 shadow">
+            A-01: Ground Floor Plan
+          </button>
+          <button type="button" data-sheet="first" class="plan-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all bg-navy-800 text-slate-200 hover:bg-navy-700">
+            A-02: First Floor Plan
+          </button>
+          <button type="button" data-sheet="structural" class="plan-tab-btn px-4 py-2 rounded-lg font-mono text-xs font-semibold transition-all bg-navy-800 text-slate-200 hover:bg-navy-700">
+            S-01: Structural &amp; Footing Grid
+          </button>
+        </div>
+
+        <!-- Layer Toggles & Fullscreen -->
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-slate-300">
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" checked data-layer="layer-grid" class="cad-layer-toggle accent-[#C59B43] rounded" />
+            <span class="font-mono">Column Grid</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" checked data-layer="layer-dims" class="cad-layer-toggle accent-[#C59B43] rounded" />
+            <span class="font-mono">Dimensions</span>
+          </label>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+            <input type="checkbox" checked data-layer="layer-furn" class="cad-layer-toggle accent-[#C59B43] rounded" />
+            <span class="font-mono">Fixtures / Footings</span>
+          </label>
+          <button id="fullscreen-plan-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+            </svg>
+            <span>Expand Sheet</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Main CAD Viewport + Technical Sidebar -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 border-x border-b border-white/15 rounded-b-2xl overflow-hidden reveal">
+
+        <!-- Blueprint Canvas (8 cols) -->
+        <div id="cad-viewport-container" class="lg:col-span-8 cad-blueprint-surface p-3 sm:p-5 flex items-center justify-center relative">
+          <svg id="cad-blueprint-svg" viewBox="0 0 1000 620" class="w-full h-auto max-h-[560px] rounded border border-sky-300/20 shadow-inner" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample Architectural and Structural Building Plan">
+            <defs>
+              <!-- Hatch pattern for concrete/columns -->
+              <pattern id="rccHatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#38BDF8" stroke-width="1.2" opacity="0.7" />
+              </pattern>
+              <pattern id="wallFill" width="8" height="8" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                <line x1="0" y1="0" x2="0" y2="8" stroke="#93C5FD" stroke-width="1" opacity="0.45" />
+              </pattern>
+            </defs>
+
+            <!-- Outer CAD Sheet Frame -->
+            <rect x="14" y="14" width="972" height="592" fill="none" stroke="#38BDF8" stroke-width="1.4" opacity="0.65" />
+            <rect x="20" y="20" width="960" height="580" fill="none" stroke="#38BDF8" stroke-width="0.6" opacity="0.4" />
+
+            <!-- North Compass Rose (Top Right of Drawing Area) -->
+            <g transform="translate(680, 72)">
+              <circle cx="0" cy="0" r="20" fill="none" stroke="#93C5FD" stroke-width="1" opacity="0.6" />
+              <polygon points="0,-17 5,4 0,0 -5,4" fill="#C59B43" />
+              <polygon points="0,17 5,4 0,0 -5,4" fill="none" stroke="#93C5FD" stroke-width="0.8" />
+              <text x="0" y="-23" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">N</text>
+            </g>
+
+            <!-- Plot Boundary (45'-0" x 39'-0") & Municipal Setback Lines -->
+            <g class="layer-setback">
+              <!-- Outer Plot Property Line -->
+              <rect x="115" y="75" width="495" height="432" fill="none" stroke="#C59B43" stroke-width="1.5" stroke-dasharray="10 4 2 4" opacity="0.85" />
+              <!-- Setback Offset Guide -->
+              <rect x="154" y="114" width="428" height="340" fill="none" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="4 4" opacity="0.45" />
+
+              <!-- Setback Annotations -->
+              <text x="362" y="96" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">REAR SETBACK 3'-6" (MIN)</text>
+              <text x="134" y="285" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" transform="rotate(-90 134 285)">SIDE SETBACK 3'-6"</text>
+              <text x="596" y="285" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle" transform="rotate(90 596 285)">SIDE SETBACK 3'-6"</text>
+              <text x="368" y="500" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">FRONT SETBACK 5'-0" (MUNICIPAL BYLAW COMPLIANT)</text>
+
+              <!-- 20'-0" Wide Access Road at South -->
+              <rect x="115" y="514" width="495" height="58" fill="#0F294A" stroke="#38BDF8" stroke-width="0.9" opacity="0.85" />
+              <line x1="115" y1="543" x2="610" y2="543" stroke="#C59B43" stroke-width="1" stroke-dasharray="14 10" opacity="0.65" />
+              <text x="362" y="547" fill="#E2E8F0" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" text-anchor="middle" letter-spacing="1.2">20'-0" WIDE MUNICIPAL ACCESS ROAD (SOUTH)</text>
+            </g>
+
+            <!-- Structural Column Grid Lines (A, B, C, D x 1, 2, 3, 4) -->
+            <!-- Grid X: A=159, B=302 (13'), C=434 (12'), D=577 (13') -->
+            <!-- Grid Y: 1=120, 2=241 (11'), 3=329 (8'), 4=450 (11') -->
+            <g class="layer-grid" opacity="0.75">
+              <!-- Vertical Grid Lines -->
+              <line x1="159" y1="54" x2="159" y2="495" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="302" y1="54" x2="302" y2="495" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="434" y1="54" x2="434" y2="495" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="577" y1="54" x2="577" y2="495" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+
+              <!-- Horizontal Grid Lines -->
+              <line x1="78" y1="120" x2="635" y2="120" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="78" y1="241" x2="635" y2="241" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="78" y1="329" x2="635" y2="329" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+              <line x1="78" y1="450" x2="635" y2="450" stroke="#38BDF8" stroke-width="0.7" stroke-dasharray="6 4 2 4" />
+
+              <!-- Grid Bubbles X (Top) -->
+              <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
+                <circle cx="159" cy="42" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="159" y="46" fill="#FFFFFF">A</text>
+                <circle cx="302" cy="42" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="302" y="46" fill="#FFFFFF">B</text>
+                <circle cx="434" cy="42" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="434" y="46" fill="#FFFFFF">C</text>
+                <circle cx="577" cy="42" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="577" y="46" fill="#FFFFFF">D</text>
+              </g>
+
+              <!-- Grid Bubbles Y (Left) -->
+              <g font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" text-anchor="middle">
+                <circle cx="64" cy="120" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="64" y="124" fill="#FFFFFF">1</text>
+                <circle cx="64" cy="241" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="64" y="245" fill="#FFFFFF">2</text>
+                <circle cx="64" cy="329" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="64" y="333" fill="#FFFFFF">3</text>
+                <circle cx="64" cy="450" r="11" fill="#0D223B" stroke="#38BDF8" stroke-width="1.2" /><text x="64" y="454" fill="#FFFFFF">4</text>
+              </g>
+            </g>
+
+            <!-- Outer Architectural Dimension Chains -->
+            <g class="layer-dims" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#93C5FD" text-anchor="middle">
+              <!-- Top Span Dimensions -->
+              <line x1="159" y1="62" x2="577" y2="62" stroke="#38BDF8" stroke-width="0.9" />
+              <line x1="159" y1="57" x2="159" y2="67" stroke="#38BDF8" stroke-width="1" />
+              <line x1="302" y1="57" x2="302" y2="67" stroke="#38BDF8" stroke-width="1" />
+              <line x1="434" y1="57" x2="434" y2="67" stroke="#38BDF8" stroke-width="1" />
+              <line x1="577" y1="57" x2="577" y2="67" stroke="#38BDF8" stroke-width="1" />
+              <text x="230" y="58">13'-0"</text>
+              <text x="368" y="58">12'-0"</text>
+              <text x="505" y="58">13'-0"</text>
+              <text x="368" y="75" fill="#FFFFFF" font-weight="700">TOTAL BUILDING WIDTH = 38'-0" (PLOT 45'-0")</text>
+
+              <!-- Left Span Dimensions -->
+              <line x1="92" y1="120" x2="92" y2="450" stroke="#38BDF8" stroke-width="0.9" />
+              <line x1="87" y1="120" x2="97" y2="120" stroke="#38BDF8" stroke-width="1" />
+              <line x1="87" y1="241" x2="97" y2="241" stroke="#38BDF8" stroke-width="1" />
+              <line x1="87" y1="329" x2="97" y2="329" stroke="#38BDF8" stroke-width="1" />
+              <line x1="87" y1="450" x2="97" y2="450" stroke="#38BDF8" stroke-width="1" />
+              <text x="86" y="180" transform="rotate(-90 86 180)">11'-0"</text>
+              <text x="86" y="285" transform="rotate(-90 86 285)">8'-0"</text>
+              <text x="86" y="390" transform="rotate(-90 86 390)">11'-0"</text>
+            </g>
+
+            <!-- ===================================================
+                 SHEET A-01: GROUND FLOOR PLAN
+                 =================================================== -->
+            <g id="sheet-ground">
+              <!-- Room Fill Zones -->
+              <rect x="159" y="120" width="143" height="121" fill="#0F294A" opacity="0.55" /> <!-- Kitchen -->
+              <rect x="302" y="120" width="132" height="121" fill="#102D52" opacity="0.45" /> <!-- Bath + Passage -->
+              <rect x="434" y="120" width="143" height="121" fill="#0F294A" opacity="0.55" /> <!-- Guest Bed -->
+              <rect x="159" y="241" width="143" height="209" fill="#113158" opacity="0.6" /> <!-- Living + Dining -->
+              <rect x="302" y="241" width="132" height="88" fill="#0D2542" opacity="0.65" /> <!-- Staircase -->
+              <rect x="302" y="329" width="132" height="121" fill="#102D52" opacity="0.5" /> <!-- Foyer & Verandah -->
+              <rect x="434" y="241" width="143" height="209" fill="#0B1F38" opacity="0.85" /> <!-- Car Porch -->
+
+              <!-- Exterior 9" Masonry Walls & Interior 4.5" Partitions -->
+              <g stroke="#E2E8F0" stroke-width="5.5" fill="none" stroke-linejoin="miter">
+                <!-- Main Perimeter (excluding open South/East edges of Car Porch) -->
+                <polyline points="434,450 159,450 159,120 577,120 577,241 434,241" />
+                <line x1="434" y1="241" x2="434" y2="450" />
+              </g>
+              <!-- Car Porch Plinth Edge & Driveway Apron -->
+              <polyline points="434,450 577,450 577,241" fill="none" stroke="#93C5FD" stroke-width="1.5" stroke-dasharray="5 3" />
+
+              <!-- Interior Partitions (4.5") -->
+              <g stroke="#CBD5E1" stroke-width="3" fill="none">
+                <line x1="302" y1="120" x2="302" y2="241" />
+                <line x1="434" y1="120" x2="434" y2="241" />
+                <line x1="159" y1="241" x2="265" y2="241" /> <!-- Open arch between Kitchen & Dining/Living -->
+                <line x1="302" y1="241" x2="434" y2="241" />
+                <line x1="302" y1="241" x2="302" y2="395" />
+                <line x1="302" y1="329" x2="434" y2="329" />
+                <!-- Common Bath Partition (B-C x 1-2 top) -->
+                <polyline points="302,178 386,178 386,120" />
+              </g>
+
+              <!-- Doors & Sliding Glass Windows -->
+              <!-- Front Living Sliding Glass Door (W1 8'-0") -->
+              <g stroke="#38BDF8" stroke-width="2" fill="#08182C">
+                <rect x="188" y="446" width="84" height="8" />
+                <line x1="188" y1="450" x2="272" y2="450" stroke="#FFFFFF" stroke-width="1.2" />
+                <!-- West Window Living & Kitchen -->
+                <rect x="155" y="340" width="8" height="58" />
+                <rect x="155" y="152" width="8" height="52" />
+                <!-- North Windows -->
+                <rect x="204" y="116" width="54" height="8" />
+                <rect x="328" y="116" width="32" height="8" /> <!-- Bath Vent -->
+                <rect x="478" y="116" width="56" height="8" />
+                <!-- East Window Guest Bed -->
+                <rect x="573" y="152" width="8" height="52" />
+              </g>
+              <!-- Door Swings (Main Entry & Room Doors) -->
+              <g fill="none" stroke="#C59B43" stroke-width="1.2">
+                <!-- Main Entrance Door from Car Porch to Foyer -->
+                <line x1="434" y1="355" x2="404" y2="355" stroke="#FFFFFF" stroke-width="1.8" />
+                <path d="M404,355 A30,30 0 0,0 434,385" stroke-dasharray="3 2" />
+                <!-- Guest Bedroom Door -->
+                <line x1="434" y1="226" x2="458" y2="226" stroke="#FFFFFF" stroke-width="1.5" />
+                <path d="M458,226 A24,24 0 0,1 434,202" stroke-dasharray="3 2" />
+                <!-- Bath Door -->
+                <line x1="364" y1="178" x2="364" y2="156" stroke="#FFFFFF" stroke-width="1.5" />
+                <path d="M364,156 A22,22 0 0,0 386,178" stroke-dasharray="3 2" />
+              </g>
+
+              <!-- Furniture & Architectural Fixtures Layer -->
+              <g class="layer-furn" stroke="#60A5FA" stroke-width="1" fill="none" opacity="0.8">
+                <!-- Living L-Sofa & Coffee Table -->
+                <path d="M174,342 L174,424 L252,424 L252,402 L196,402 L196,342 Z" fill="#1E3A5F" opacity="0.6" />
+                <rect x="212" y="356" width="34" height="24" rx="2" />
+                <!-- Dining Table (6-Seater) -->
+                <rect x="192" y="264" width="66" height="36" rx="3" fill="#1E3A5F" opacity="0.55" />
+                <rect x="200" y="256" width="16" height="5" /><rect x="234" y="256" width="16" height="5" />
+                <rect x="200" y="303" width="16" height="5" /><rect x="234" y="303" width="16" height="5" />
+                <!-- Kitchen L-Counter & Sink/Hob -->
+                <path d="M164,125 L296,125 L296,148 L188,148 L188,215 L164,215 Z" fill="#1E3A5F" opacity="0.65" />
+                <rect x="225" y="129" width="28" height="14" rx="2" /> <!-- Sink -->
+                <circle cx="176" cy="182" r="5" /><circle cx="176" cy="196" r="5" /> <!-- Stove -->
+                <!-- Guest Bedroom Bed & Side Tables -->
+                <rect x="468" y="128" width="68" height="56" rx="2" fill="#1E3A5F" opacity="0.55" />
+                <rect x="474" y="132" width="24" height="12" rx="1" /><rect x="506" y="132" width="24" height="12" rx="1" />
+                <!-- Bathroom WC & Basin -->
+                <rect x="310" y="128" width="18" height="24" rx="4" />
+                <ellipse cx="352" cy="136" rx="10" ry="7" />
+                <!-- Staircase Treads (B-C x 2-3) -->
+                <g stroke="#93C5FD" stroke-width="1">
+                  <line x1="316" y1="246" x2="316" y2="282" /><line x1="326" y1="246" x2="326" y2="282" />
+                  <line x1="336" y1="246" x2="336" y2="282" /><line x1="346" y1="246" x2="346" y2="282" />
+                  <line x1="356" y1="246" x2="356" y2="282" /><line x1="366" y1="246" x2="366" y2="282" />
+                  <line x1="376" y1="246" x2="376" y2="282" /><line x1="386" y1="246" x2="386" y2="282" />
+                  <line x1="316" y1="288" x2="316" y2="324" /><line x1="326" y1="288" x2="326" y2="324" />
+                  <line x1="336" y1="288" x2="336" y2="324" /><line x1="346" y1="288" x2="346" y2="324" />
+                  <line x1="356" y1="288" x2="356" y2="324" /><line x1="366" y1="288" x2="366" y2="324" />
+                  <line x1="376" y1="288" x2="376" y2="324" /><line x1="386" y1="288" x2="386" y2="324" />
+                  <path d="M388,306 L325,306 L325,264 L388,264" stroke="#C59B43" stroke-width="1.4" />
+                  <polygon points="388,264 381,260 381,268" fill="#C59B43" stroke="none" />
+                </g>
+                <!-- Parked Car Outline in Car Porch -->
+                <rect x="466" y="280" width="78" height="146" rx="16" stroke="#C59B43" stroke-width="1.2" stroke-dasharray="4 2" opacity="0.85" />
+                <rect x="476" y="315" width="58" height="74" rx="8" stroke="#C59B43" stroke-width="0.9" opacity="0.65" />
+              </g>
+
+              <!-- RCC Columns (16 Grid Intersections) -->
+              <g fill="#FFFFFF" stroke="#38BDF8" stroke-width="1">
+                <rect x="153" y="114" width="12" height="12" /><rect x="296" y="114" width="12" height="12" /><rect x="428" y="114" width="12" height="12" /><rect x="571" y="114" width="12" height="12" />
+                <rect x="153" y="235" width="12" height="12" /><rect x="295" y="234" width="14" height="14" /><rect x="427" y="234" width="14" height="14" /><rect x="571" y="235" width="12" height="12" />
+                <rect x="153" y="323" width="12" height="12" /><rect x="295" y="322" width="14" height="14" /><rect x="427" y="322" width="14" height="14" />
+                <rect x="153" y="444" width="12" height="12" /><rect x="296" y="444" width="12" height="12" /><rect x="428" y="444" width="12" height="12" /><rect x="571" y="444" width="12" height="12" />
+              </g>
+
+              <!-- Room Labels & Dimensions -->
+              <g class="layer-dims" font-family="JetBrains Mono, monospace" text-anchor="middle">
+                <text x="230" y="184" fill="#FFFFFF" font-size="10.5" font-weight="700">MODULAR KITCHEN</text>
+                <text x="230" y="198" fill="#93C5FD" font-size="9">13'-0" × 11'-0"</text>
+
+                <text x="344" y="156" fill="#FFFFFF" font-size="9.5" font-weight="700">BATH</text>
+                <text x="344" y="168" fill="#93C5FD" font-size="8.5">7'-6" × 5'-0"</text>
+
+                <text x="368" y="212" fill="#FFFFFF" font-size="9.5" font-weight="700">LOBBY / UTILITY</text>
+
+                <text x="505" y="200" fill="#FFFFFF" font-size="10.5" font-weight="700">GUEST BEDROOM</text>
+                <text x="505" y="214" fill="#93C5FD" font-size="9">13'-0" × 11'-0"</text>
+
+                <rect x="182" y="271" width="96" height="31" rx="3" fill="#08182C" opacity="0.86" />
+                <text x="230" y="284" fill="#FFFFFF" font-size="10.5" font-weight="700">DINING ZONE</text>
+                <text x="230" y="297" fill="#93C5FD" font-size="8.5">13'-0" × 8'-0"</text>
+
+                <rect x="180" y="374" width="100" height="33" rx="3" fill="#08182C" opacity="0.86" />
+                <text x="230" y="388" fill="#FFFFFF" font-size="11" font-weight="700">LIVING HALL</text>
+                <text x="230" y="402" fill="#93C5FD" font-size="9">13'-0" × 11'-0"</text>
+
+                <rect x="392" y="274" width="38" height="24" rx="2" fill="#08182C" opacity="0.86" />
+                <text x="411" y="285" fill="#C59B43" font-size="8.5" font-weight="700">UP</text>
+                <text x="411" y="295" fill="#93C5FD" font-size="7.5">18R</text>
+
+                <text x="368" y="386" fill="#FFFFFF" font-size="10.5" font-weight="700">FOYER &amp; PUJA</text>
+                <text x="368" y="400" fill="#93C5FD" font-size="9">12'-0" × 11'-0"</text>
+
+                <rect x="444" y="334" width="122" height="34" rx="3" fill="#08182C" opacity="0.9" />
+                <text x="505" y="348" fill="#FFFFFF" font-size="10.5" font-weight="700">COVERED CAR PORCH</text>
+                <text x="505" y="362" fill="#C59B43" font-size="9">13'-0" × 19'-0"</text>
+              </g>
+            </g>
+
+            <!-- ===================================================
+                 SHEET A-02: FIRST FLOOR PLAN (Hidden initially)
+                 =================================================== -->
+            <g id="sheet-first" class="hidden">
+              <!-- Room Fill Zones -->
+              <rect x="159" y="120" width="143" height="121" fill="#0F294A" opacity="0.55" /> <!-- Bedroom 03 -->
+              <rect x="302" y="120" width="132" height="121" fill="#102D52" opacity="0.45" /> <!-- Common Bath + Hall -->
+              <rect x="434" y="120" width="143" height="209" fill="#0F294A" opacity="0.6" /> <!-- Master Suite + Bath -->
+              <rect x="159" y="241" width="143" height="209" fill="#113158" opacity="0.6" /> <!-- Lounge + Bedroom 02 -->
+              <rect x="302" y="241" width="132" height="88" fill="#0D2542" opacity="0.65" /> <!-- Stair Core -->
+              <rect x="302" y="329" width="132" height="121" fill="#102D52" opacity="0.5" /> <!-- Study / Lounge -->
+              <rect x="434" y="329" width="143" height="121" fill="#133863" opacity="0.55" /> <!-- Front Glass Terrace -->
+              <!-- Front Left Cantilever Balcony (3'-6" deep) -->
+              <rect x="159" y="450" width="143" height="38" fill="#133863" opacity="0.5" stroke="#38BDF8" stroke-width="1.5" />
+
+              <!-- Exterior Walls -->
+              <g stroke="#E2E8F0" stroke-width="5.5" fill="none">
+                <polyline points="434,450 159,450 159,120 577,120 577,329 434,329" />
+              </g>
+              <!-- Glass Railings on Front Balcony & Car-Porch Terrace -->
+              <polyline points="434,450 577,450 577,329" fill="none" stroke="#38BDF8" stroke-width="2.5" />
+              <line x1="434" y1="446" x2="577" y2="446" stroke="#C59B43" stroke-width="1" />
+
+              <!-- Interior Partitions -->
+              <g stroke="#CBD5E1" stroke-width="3" fill="none">
+                <line x1="302" y1="120" x2="302" y2="450" />
+                <line x1="434" y1="120" x2="434" y2="329" />
+                <line x1="159" y1="329" x2="302" y2="329" />
+                <line x1="302" y1="241" x2="434" y2="241" />
+                <line x1="302" y1="329" x2="434" y2="329" />
+                <!-- Common Bath -->
+                <polyline points="302,178 386,178 386,120" />
+                <!-- Master Attached Bath (C-D x 1-2 top) -->
+                <polyline points="434,178 518,178 518,120" />
+              </g>
+
+              <!-- Windows & Balcony Sliders -->
+              <g stroke="#38BDF8" stroke-width="2" fill="#08182C">
+                <rect x="195" y="446" width="72" height="8" />
+                <rect x="466" y="325" width="78" height="8" /> <!-- Master Terrace Slider -->
+                <rect x="155" y="152" width="8" height="52" />
+                <rect x="155" y="362" width="8" height="54" />
+                <rect x="573" y="218" width="8" height="64" />
+              </g>
+
+              <!-- First Floor Furniture Layer -->
+              <g class="layer-furn" stroke="#60A5FA" stroke-width="1" fill="none" opacity="0.8">
+                <!-- Master Bed -->
+                <rect x="470" y="212" width="72" height="62" rx="2" fill="#1E3A5F" opacity="0.55" />
+                <!-- Bedroom 02 Bed -->
+                <rect x="194" y="365" width="66" height="54" rx="2" fill="#1E3A5F" opacity="0.55" />
+                <!-- Bedroom 03 Bed -->
+                <rect x="194" y="130" width="66" height="54" rx="2" fill="#1E3A5F" opacity="0.55" />
+                <!-- Staircase -->
+                <g stroke="#93C5FD" stroke-width="1">
+                  <line x1="316" y1="246" x2="316" y2="324" /><line x1="328" y1="246" x2="328" y2="324" />
+                  <line x1="340" y1="246" x2="340" y2="324" /><line x1="352" y1="246" x2="352" y2="324" />
+                  <line x1="364" y1="246" x2="364" y2="324" /><line x1="376" y1="246" x2="376" y2="324" />
+                  <path d="M386,306 L325,306 L325,264 L386,264" stroke="#C59B43" stroke-width="1.4" />
+                </g>
+              </g>
+
+              <!-- RCC Columns -->
+              <g fill="#FFFFFF" stroke="#38BDF8" stroke-width="1">
+                <rect x="153" y="114" width="12" height="12" /><rect x="296" y="114" width="12" height="12" /><rect x="428" y="114" width="12" height="12" /><rect x="571" y="114" width="12" height="12" />
+                <rect x="153" y="235" width="12" height="12" /><rect x="295" y="234" width="14" height="14" /><rect x="427" y="234" width="14" height="14" /><rect x="571" y="235" width="12" height="12" />
+                <rect x="153" y="323" width="12" height="12" /><rect x="295" y="322" width="14" height="14" /><rect x="427" y="322" width="14" height="14" /><rect x="571" y="323" width="12" height="12" />
+                <rect x="153" y="444" width="12" height="12" /><rect x="296" y="444" width="12" height="12" /><rect x="428" y="444" width="12" height="12" />
+              </g>
+
+              <!-- Labels -->
+              <g class="layer-dims" font-family="JetBrains Mono, monospace" text-anchor="middle">
+                <text x="230" y="206" fill="#FFFFFF" font-size="10.5" font-weight="700">BEDROOM 03</text>
+                <text x="230" y="220" fill="#93C5FD" font-size="9">13'-0" × 11'-0"</text>
+
+                <text x="230" y="286" fill="#FFFFFF" font-size="10" font-weight="700">FAMILY PASSAGE</text>
+                <text x="230" y="350" fill="#FFFFFF" font-size="10.5" font-weight="700">BEDROOM 02</text>
+                <text x="230" y="435" fill="#93C5FD" font-size="9">13'-0" × 11'-0"</text>
+
+                <text x="230" y="472" fill="#C59B43" font-size="8.5" font-weight="700">CANTILEVER BALCONY 3'-6"</text>
+
+                <text x="344" y="156" fill="#FFFFFF" font-size="9.5" font-weight="700">C. BATH</text>
+                <text x="476" y="156" fill="#FFFFFF" font-size="9.5" font-weight="700">ATT. BATH</text>
+
+                <text x="505" y="294" fill="#FFFFFF" font-size="10.5" font-weight="700">MASTER SUITE</text>
+                <text x="505" y="308" fill="#93C5FD" font-size="9">13'-0" × 13'-6"</text>
+
+                <text x="368" y="388" fill="#FFFFFF" font-size="10" font-weight="700">LOUNGE / STUDY</text>
+                <text x="368" y="402" fill="#93C5FD" font-size="9">12'-0" × 11'-0"</text>
+
+                <text x="505" y="388" fill="#FFFFFF" font-size="10.5" font-weight="700">OPEN TERRACE</text>
+                <text x="505" y="402" fill="#C59B43" font-size="9">ABOVE CAR PORCH</text>
+              </g>
+            </g>
+
+            <!-- ===================================================
+                 SHEET S-01: STRUCTURAL COLUMN & FOOTING GRID (Hidden initially)
+                 =================================================== -->
+            <g id="sheet-structural" class="hidden">
+              <!-- Plinth Tie-Beams (TB-1: 9" x 12") -->
+              <g stroke="#38BDF8" stroke-width="4" opacity="0.85">
+                <line x1="159" y1="120" x2="577" y2="120" />
+                <line x1="159" y1="241" x2="577" y2="241" />
+                <line x1="159" y1="329" x2="577" y2="329" />
+                <line x1="159" y1="450" x2="577" y2="450" />
+                <line x1="159" y1="120" x2="159" y2="450" />
+                <line x1="302" y1="120" x2="302" y2="450" />
+                <line x1="434" y1="120" x2="434" y2="450" />
+                <line x1="577" y1="120" x2="577" y2="450" />
+              </g>
+
+              <!-- Isolated Stepped Footings F1 (5'-6"x5'-6") & F2 (6'-6"x6'-6") -->
+              <g class="layer-furn">
+                <!-- F1 Perimeter Footings (48x48 px) -->
+                <g fill="url(#rccHatch)" stroke="#C59B43" stroke-width="1.3">
+                  <rect x="135" y="96" width="48" height="48" /><rect x="278" y="96" width="48" height="48" /><rect x="410" y="96" width="48" height="48" /><rect x="553" y="96" width="48" height="48" />
+                  <rect x="135" y="217" width="48" height="48" /><rect x="553" y="217" width="48" height="48" />
+                  <rect x="135" y="305" width="48" height="48" /><rect x="553" y="305" width="48" height="48" />
+                  <rect x="135" y="426" width="48" height="48" /><rect x="278" y="426" width="48" height="48" /><rect x="410" y="426" width="48" height="48" /><rect x="553" y="426" width="48" height="48" />
+                </g>
+                <!-- F2 Heavy Interior Footings (58x58 px) -->
+                <g fill="url(#rccHatch)" stroke="#38BDF8" stroke-width="1.6">
+                  <rect x="273" y="212" width="58" height="58" /><rect x="405" y="212" width="58" height="58" />
+                  <rect x="273" y="300" width="58" height="58" /><rect x="405" y="300" width="58" height="58" />
+                </g>
+              </g>
+
+              <!-- RCC Columns (C1: 300x300mm, C2: 350x350mm) -->
+              <g fill="#FFFFFF" stroke="#08182C" stroke-width="1">
+                <rect x="152" y="113" width="14" height="14" /><rect x="295" y="113" width="14" height="14" /><rect x="427" y="113" width="14" height="14" /><rect x="570" y="113" width="14" height="14" />
+                <rect x="152" y="234" width="14" height="14" /><rect x="294" y="233" width="16" height="16" fill="#C59B43" /><rect x="426" y="233" width="16" height="16" fill="#C59B43" /><rect x="570" y="234" width="14" height="14" />
+                <rect x="152" y="322" width="14" height="14" /><rect x="294" y="321" width="16" height="16" fill="#C59B43" /><rect x="426" y="321" width="16" height="16" fill="#C59B43" /><rect x="570" y="322" width="14" height="14" />
+                <rect x="152" y="443" width="14" height="14" /><rect x="295" y="443" width="14" height="14" /><rect x="427" y="443" width="14" height="14" /><rect x="570" y="443" width="14" height="14" />
+              </g>
+
+              <!-- Structural Labels -->
+              <g class="layer-dims" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">
+                <rect x="135" y="147" width="48" height="14" rx="2" fill="#08182C" opacity="0.88" />
+                <text x="159" y="157" fill="#C59B43" font-weight="700">F1 / C1</text>
+
+                <rect x="268" y="182" width="68" height="25" rx="2" fill="#08182C" opacity="0.9" />
+                <text x="302" y="193" fill="#38BDF8" font-weight="700">F2 / C2</text>
+                <text x="302" y="204" fill="#CBD5E1" font-size="8">14" × 14"</text>
+
+                <rect x="400" y="182" width="68" height="25" rx="2" fill="#08182C" opacity="0.9" />
+                <text x="434" y="193" fill="#38BDF8" font-weight="700">F2 / C2</text>
+                <text x="434" y="204" fill="#CBD5E1" font-size="8">14" × 14"</text>
+
+                <rect x="553" y="147" width="48" height="14" rx="2" fill="#08182C" opacity="0.88" />
+                <text x="577" y="157" fill="#C59B43" font-weight="700">F1 / C1</text>
+
+                <text x="230" y="114" fill="#E2E8F0">TB-1 (9"×12")</text>
+                <text x="368" y="235" fill="#E2E8F0">TB-2 (9"×14")</text>
+                <text x="505" y="444" fill="#E2E8F0">TB-1 (9"×12")</text>
+                <text x="230" y="388" fill="#93C5FD" font-size="10" font-weight="700">M20 CONCRETE • Fe500 TMT</text>
+                <text x="505" y="388" fill="#93C5FD" font-size="10" font-weight="700">NBC 105 SEISMIC ZONE V</text>
+              </g>
+            </g>
+
+            <!-- ===================================================
+                 GENERAL NOTES & TITLE BLOCK (Right Column of Sheet)
+                 =================================================== -->
+            <g transform="translate(720, 34)">
+              <!-- Legend & Notes Panel -->
+              <rect x="0" y="0" width="248" height="365" fill="#0A1E36" stroke="#38BDF8" stroke-width="1" opacity="0.92" />
+              <rect x="0" y="0" width="248" height="28" fill="#16385E" />
+              <text x="12" y="18" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700">GENERAL &amp; CODE NOTES</text>
+
+              <g font-family="JetBrains Mono, monospace" font-size="9" fill="#CBD5E1">
+                <text x="12" y="48" fill="#C59B43" font-weight="700">1. DESIGN STANDARDS:</text>
+                <text x="12" y="62">• NBC 105:2020 Seismic Zone V</text>
+                <text x="12" y="75">• NBC 205 Mandatory Rules of Thumb</text>
+                <text x="12" y="88">• Bidur Municipality Building Bylaws</text>
+
+                <text x="12" y="112" fill="#C59B43" font-weight="700">2. STRUCTURAL SPECS:</text>
+                <text x="12" y="126">• Concrete Mix: M20 (1:1.5:3)</text>
+                <text x="12" y="139">• Steel Grade: Fe500 TMT Rebar</text>
+                <text x="12" y="152">• Safe Bearing Cap: 150 kN/m²</text>
+                <text x="12" y="165">• Plinth Level: +2'-6" from Road</text>
+
+                <text x="12" y="189" fill="#C59B43" font-weight="700">3. DRAWING LEGEND:</text>
+                <rect x="14" y="200" width="12" height="12" fill="#FFFFFF" stroke="#38BDF8" />
+                <text x="34" y="210">RCC Column C1 (12"×12")</text>
+
+                <rect x="14" y="220" width="12" height="12" fill="#C59B43" />
+                <text x="34" y="230">Core Column C2 (14"×14")</text>
+
+                <line x1="14" y1="246" x2="28" y2="246" stroke="#E2E8F0" stroke-width="4" />
+                <text x="34" y="249">9" / 230mm Brick Wall</text>
+
+                <line x1="14" y1="264" x2="28" y2="264" stroke="#38BDF8" stroke-width="2" />
+                <text x="34" y="267">Glazed Window / Railings</text>
+
+                <line x1="14" y1="282" x2="28" y2="282" stroke="#C59B43" stroke-width="1.5" stroke-dasharray="4 2" />
+                <text x="34" y="285">Plot Boundary (45' × 39')</text>
+
+                <text x="12" y="314" fill="#C59B43" font-weight="700">4. AREA SUMMARY:</text>
+                <text x="12" y="328">• Plot Area: 1,755 sq.ft (~5.1 Aana)</text>
+                <text x="12" y="341">• Ground Floor: 1,380 sq.ft</text>
+                <text x="12" y="354">• First Floor: 1,290 sq.ft</text>
+              </g>
+
+              <!-- Official Title Block -->
+              <rect x="0" y="376" width="248" height="178" fill="#0D223B" stroke="#C59B43" stroke-width="1.4" />
+              <line x1="0" y1="414" x2="248" y2="414" stroke="#38BDF8" stroke-width="0.8" />
+              <line x1="0" y1="454" x2="248" y2="454" stroke="#38BDF8" stroke-width="0.8" />
+              <line x1="0" y1="494" x2="248" y2="494" stroke="#38BDF8" stroke-width="0.8" />
+              <line x1="124" y1="494" x2="124" y2="554" stroke="#38BDF8" stroke-width="0.8" />
+
+              <text x="124" y="395" fill="#C59B43" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800" text-anchor="middle">AVAYA ENGINEERING CONSULTANCY</text>
+              <text x="124" y="408" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">BIDUR-6, NUWAKOT • NEC AFFILIATED</text>
+
+              <text x="10" y="430" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">PROJECT (SAMPLE):</text>
+              <text x="10" y="444" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">2.5-STOREY RESIDENCE (NAKSA PASS)</text>
+
+              <text x="10" y="470" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">DRAWING TITLE:</text>
+              <text id="svg-sheet-title" x="10" y="484" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">GROUND FLOOR PLAN</text>
+
+              <text x="10" y="512" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">SHEET NO:</text>
+              <text id="svg-sheet-no" x="10" y="532" fill="#C59B43" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700">A-01</text>
+
+              <text x="134" y="512" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="8">SCALE / UNIT:</text>
+              <text x="134" y="530" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700">1:100 (FT-IN)</text>
+              <text x="134" y="544" fill="#93C5FD" font-family="JetBrains Mono, monospace" font-size="8">STATUS: SAMPLE SET</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Right Technical Schedule Panel (4 cols) -->
+        <div class="lg:col-span-4 bg-navy-900 p-6 sm:p-7 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-white/10">
+          <div>
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div>
+                <span id="panel-sheet-code" class="font-mono text-xs text-brass-400 font-bold uppercase tracking-wider">Sheet A-01</span>
+                <h3 id="panel-sheet-heading" class="font-display font-bold text-xl text-white mt-0.5">Ground Floor Architectural Plan</h3>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-sky-500/15 text-sky-300 font-mono text-[11px] font-semibold">1:100</span>
+            </div>
+
+            <p id="panel-sheet-desc" class="text-sm text-slate-300 leading-relaxed mb-5">
+              Open-plan living and dining bay paired with a covered 13'&times;19' car porch, ground-floor guest suite, and double-flight staircase compliant with Bidur municipal setbacks.
+            </p>
+
+            <!-- Dynamic Room / Structural Schedule Table -->
+            <div class="bg-navy-950/70 rounded-xl border border-white/10 overflow-hidden mb-6">
+              <div class="px-4 py-2.5 bg-white/5 border-b border-white/10 flex justify-between text-[11px] font-mono uppercase tracking-wider text-slate-400">
+                <span id="schedule-col-1">Space / Component</span>
+                <span id="schedule-col-2">Size / Spec</span>
+              </div>
+              <div id="plan-schedule-rows" class="divide-y divide-white/10 text-xs font-mono">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2 border-t border-white/10">
+            <div class="flex items-center justify-between text-xs text-slate-400 font-mono">
+              <span>Compliance Check</span>
+              <span class="text-emerald-400 font-semibold">NBC 105 &bull; Setbacks OK</span>
+            </div>
+            <button type="button" data-service="Municipal Building Drawing / Naksa Pass" class="service-select-btn w-full inline-flex items-center justify-center gap-2 bg-brass-500 hover:bg-brass-400 text-navy-950 font-display font-bold text-sm px-4 py-3 rounded-xl transition-colors">
+              <span>Commission Custom Building Plan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. 3D MODEL RENDERS & BIM GALLERY
+       ========================================================= -->
+  <section id="renders" class="py-16 sm:py-24 drafting-paper border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Heading & Filter Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-3">
+            <span class="w-6 h-0.5 bg-brass-500"></span>
+            <span>3D Visualization &amp; BIM Showcase</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 tracking-tight">
+            Sample 3D Model Renders
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
+            Photorealistic exterior, interior, commercial facade, and structural BIM cutaway renders produced to finalize design aesthetics and rebar framing before construction.
+          </p>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter 3D Renders">
+          <button type="button" data-filter="all" class="render-filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold bg-navy-900 text-white shadow-sm transition-all">
+            All Models (4)
+          </button>
+          <button type="button" data-filter="exterior" class="render-filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold bg-white text-slate-700 border border-slate-200 hover:border-navy-800 transition-all">
+            Exterior 3D
+          </button>
+          <button type="button" data-filter="interior" class="render-filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold bg-white text-slate-700 border border-slate-200 hover:border-navy-800 transition-all">
+            Interior 3D
+          </button>
+          <button type="button" data-filter="bim" class="render-filter-btn px-4 py-2 rounded-lg text-xs font-display font-bold bg-white text-slate-700 border border-slate-200 hover:border-navy-800 transition-all">
+            3D BIM Structure
+          </button>
+        </div>
+      </div>
+
+      <!-- 2x2 Gallery Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7 reveal">
+
+        <!-- Render 1: Residential Exterior -->
+        <article data-category="exterior" class="render-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+          <div class="relative aspect-[16/9] overflow-hidden bg-navy-950 cursor-pointer open-lightbox" data-index="0">
+            <img
+              src="assets/render-residential-exterior.jpg"
+              alt="3D exterior render of a 2.5-storey modern residence in Nuwakot hills"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-navy-950/85 text-brass-400 font-mono text-[11px] font-semibold border border-white/15">
+              EXTERIOR 3D &bull; RESIDENTIAL
+            </span>
+            <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 bg-white/95 text-navy-900 px-3 py-1.5 rounded-lg font-display font-bold text-xs shadow">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+              </svg>
+              Inspect Render
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <h3 class="font-display font-bold text-lg text-navy-900">
+                2.5-Storey Hillside Villa &mdash; Nuwakot Model
+              </h3>
+              <span class="font-mono text-xs text-slate-500 shrink-0">2,670 sq.ft</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Photorealistic exterior model corresponding to Floor Plan Sheets A-01 &amp; A-02. Features stone-clad staircase column, timber soffit overhangs, frameless glass balconies, and covered car porch.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-navy-800">
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Lumion / V-Ray Output</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">RCC Seismic Frame</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">5 Aana Sloped Plot</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Render 2: 3D BIM Structural & Architectural Cutaway -->
+        <article data-category="bim" class="render-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+          <div class="relative aspect-[16/9] overflow-hidden bg-slate-100 cursor-pointer open-lightbox" data-index="1">
+            <img
+              src="assets/render-bim-cutaway.jpg"
+              alt="Isometric 3D BIM cutaway showing RCC foundation, columns, beams, rebar dowels, and architectural interior floors"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/65 via-transparent to-transparent opacity-75"></div>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-navy-950/85 text-sky-300 font-mono text-[11px] font-semibold border border-white/15">
+              3D BIM MODEL &bull; STRUCTURAL + ARCH
+            </span>
+            <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 bg-white/95 text-navy-900 px-3 py-1.5 rounded-lg font-display font-bold text-xs shadow">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+              </svg>
+              Inspect BIM Cutaway
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <h3 class="font-display font-bold text-lg text-navy-900">
+                3D BIM Structural &amp; Architectural Cutaway
+              </h3>
+              <span class="font-mono text-xs text-slate-500 shrink-0">3.5-Storey</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Isometric Revit / BIM engineering viewport demonstrating stepped foundation plinth, RCC column-beam joints with dowel bars, vertical stair core, and finished interior spatial coordination.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-navy-800">
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">BIM Level 300 Model</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Clash &amp; Rebar Check</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">BOQ Quantity Linked</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Render 3: Commercial Mixed-Use Exterior -->
+        <article data-category="exterior" class="render-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+          <div class="relative aspect-[16/9] overflow-hidden bg-navy-950 cursor-pointer open-lightbox" data-index="2">
+            <img
+              src="assets/render-commercial-exterior.jpg"
+              alt="3D exterior render of a modern mixed-use commercial and banking complex suitable for town center"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-navy-950/85 text-brass-400 font-mono text-[11px] font-semibold border border-white/15">
+              EXTERIOR 3D &bull; COMMERCIAL
+            </span>
+            <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 bg-white/95 text-navy-900 px-3 py-1.5 rounded-lg font-display font-bold text-xs shadow">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+              </svg>
+              Inspect Render
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <h3 class="font-display font-bold text-lg text-navy-900">
+                Mixed-Use Commercial &amp; Bank Complex
+              </h3>
+              <span class="font-mono text-xs text-slate-500 shrink-0">Bazaar Front</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Commercial visualization tailored for Bidur/Battar main road plots—featuring double-height glazed retail/banking podium, upper office floors with vertical shading louvers, and landscaped rooftop terrace.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-navy-800">
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Structural Glazing</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Timber Sun Louvers</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Corner Plot Concept</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Render 4: Interior Living & Staircase Render -->
+        <article data-category="interior" class="render-card bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl transition-all group">
+          <div class="relative aspect-[16/9] overflow-hidden bg-navy-950 cursor-pointer open-lightbox" data-index="3">
+            <img
+              src="assets/render-interior-living.jpg"
+              alt="3D interior render of modern living room, open dining, travertine feature wall, and timber staircase"
+              width="1376"
+              height="768"
+              loading="lazy"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-navy-950/70 via-transparent to-transparent opacity-80"></div>
+            <span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded bg-navy-950/85 text-brass-400 font-mono text-[11px] font-semibold border border-white/15">
+              INTERIOR 3D &bull; LIVING &amp; STAIR
+            </span>
+            <span class="absolute bottom-3.5 right-3.5 inline-flex items-center gap-1.5 bg-white/95 text-navy-900 px-3 py-1.5 rounded-lg font-display font-bold text-xs shadow">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v6m3-3H7" />
+              </svg>
+              Inspect Render
+            </span>
+          </div>
+          <div class="p-6">
+            <div class="flex items-start justify-between gap-4 mb-2">
+              <h3 class="font-display font-bold text-lg text-navy-900">
+                Contemporary Living, Dining &amp; Staircase Core
+              </h3>
+              <span class="font-mono text-xs text-slate-500 shrink-0">Interior 3D</span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed mb-4">
+              Interior architectural lighting and finish visualization showcasing recessed warm cove false ceilings, travertine accent masonry, open-riser timber staircase with glass balustrade, and mountain daylighting.
+            </p>
+            <div class="flex flex-wrap gap-2 text-[11px] font-mono text-navy-800">
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">V-Ray Lighting Study</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Ceiling &amp; Joinery Spec</span>
+              <span class="px-2.5 py-1 rounded bg-paper-warm border border-slate-200">Material Palette</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. SAMPLE BOQ / COST ESTIMATION EXPLORER & WORK PROCESS
+       ========================================================= -->
+  <section id="boq-process" class="py-16 sm:py-24 bg-white border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <!-- Interactive Sample BOQ Explorer -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start mb-20 reveal">
+
+        <!-- Left Explanation (5 cols) -->
+        <div class="lg:col-span-5">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-3">
+            <span class="w-6 h-0.5 bg-brass-500"></span>
+            <span>Sample Cost Estimation / BOQ</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 tracking-tight mb-4">
+            Transparent Bill of Quantities &amp; Material Takeoffs
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-6">
+            Before laying a single brick, we prepare a line-by-line BOQ based on Nuwakot District Rates—helping you avoid mid-project budget surprises, negotiate transparent contractor bids, and secure bank home loans.
+          </p>
+
+          <!-- Finish Tier Switcher -->
+          <div class="bg-paper rounded-xl border border-slate-200 p-4 mb-6">
+            <span class="block font-mono text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+              Preview Sample Finish Specification (2,670 sq.ft House)
+            </span>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-tier="standard" class="boq-tier-btn px-3 py-2.5 rounded-lg font-display font-bold text-xs sm:text-sm bg-navy-900 text-white shadow-sm transition-all">
+                Standard Finish
+              </button>
+              <button type="button" data-tier="premium" class="boq-tier-btn px-3 py-2.5 rounded-lg font-display font-bold text-xs sm:text-sm bg-white text-navy-900 border border-slate-200 hover:border-navy-800 transition-all">
+                Premium Finish
+              </button>
+            </div>
+            <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+              * Figures shown are illustrative reference benchmarks for a 2,670 sq.ft NBC-compliant RCC residence in Nuwakot; final BOQ reflects live local material &amp; labor rates.
+            </p>
+          </div>
+
+          <button type="button" data-service="Cost Estimation / BOQ" class="service-select-btn inline-flex items-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm px-5 py-3 rounded-xl border-b-2 border-brass-500 transition-all">
+            <span>Request Custom BOQ Estimate</span>
+            <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Right Interactive BOQ Sheet Card (7 cols) -->
+        <div class="lg:col-span-7 bg-paper rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <!-- Header & Mode Tabs -->
+          <div class="bg-navy-900 text-white px-6 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-brass-500/60">
+            <div>
+              <span class="font-mono text-[11px] text-brass-400 uppercase tracking-wider block">BOQ Reference Sheet &bull; 2,670 sq.ft</span>
+              <span id="boq-header-total" class="font-display font-extrabold text-xl sm:text-2xl text-white">Est. NPR 93.45 Lakhs <span class="text-xs font-mono font-normal text-slate-300">(~NPR 3,500 / sq.ft)</span></span>
+            </div>
+            <div class="flex items-center gap-1.5 bg-navy-950/80 p-1 rounded-lg border border-white/10">
+              <button type="button" data-boqview="cost" class="boq-view-btn px-3 py-1.5 rounded-md font-mono text-xs font-semibold bg-brass-500 text-navy-950 transition-all">
+                Cost Heads
+              </button>
+              <button type="button" data-boqview="materials" class="boq-view-btn px-3 py-1.5 rounded-md font-mono text-xs font-semibold text-slate-300 hover:text-white transition-all">
+                Material Takeoff
+              </button>
+            </div>
+          </div>
+
+          <!-- Table Content -->
+          <div id="boq-table-body" class="p-5 sm:p-6 space-y-4">
+            <!-- Dynamically updated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Step Streamlined Engineering Process -->
+      <div class="pt-14 border-t border-slate-200 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-2">
+              <span class="w-6 h-0.5 bg-brass-500"></span>
+              <span>Methodology</span>
+            </div>
+            <h3 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900">
+              Four-Stage Engineering Delivery Workflow
+            </h3>
+          </div>
+          <p class="text-sm text-slate-600 max-w-md">
+            Structured from initial site measurement to municipal handover and quality-checked construction.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-paper rounded-xl border border-slate-200 p-6 relative">
+            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-brass-400 mb-4">STEP 01</span>
+            <h4 class="font-display font-bold text-base text-navy-900 mb-2">Site Visit &amp; Survey</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              On-site measurement, cadastral Lalpurja boundary check, road setback verification, and client scope briefing.
+            </p>
+          </div>
+          <div class="bg-paper rounded-xl border border-slate-200 p-6 relative">
+            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-brass-400 mb-4">STEP 02</span>
+            <h4 class="font-display font-bold text-base text-navy-900 mb-2">CAD, 3D Model &amp; BOQ</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Architectural plans, photorealistic 3D exterior/interior renders, structural framing, and detailed BOQ estimation.
+            </p>
+          </div>
+          <div class="bg-paper rounded-xl border border-slate-200 p-6 relative">
+            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-brass-400 mb-4">STEP 03</span>
+            <h4 class="font-display font-bold text-base text-navy-900 mb-2">NEC &amp; NBC Verification</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Technical quality audit against Nepal National Building Code (NBC), municipal bylaws, and NEC engineer certification.
+            </p>
+          </div>
+          <div class="bg-paper rounded-xl border border-slate-200 p-6 relative">
+            <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded bg-navy-900 text-brass-400 mb-4">STEP 04</span>
+            <h4 class="font-display font-bold text-base text-navy-900 mb-2">Permit, Valuation &amp; Site Care</h4>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Delivery of approved Naksa Pass permits or bank valuation reports, followed by scheduled field supervision.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. ABOUT PRACTICE & OFFICIAL CREDENTIALS
+       ========================================================= -->
+  <section id="about" class="py-16 sm:py-24 drafting-paper border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-14 reveal">
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-3">
+            <span class="w-6 h-0.5 bg-brass-500"></span>
+            <span>About AVAYA Engineering Consultancy</span>
+          </div>
+          <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 tracking-tight mb-4">
+            Trusted Civil, Architectural &amp; Valuation Partner in Nuwakot
+          </h2>
+          <p class="text-slate-600 text-base leading-relaxed mb-4">
+            Based in <strong class="text-navy-900 font-semibold">Bidur-6, Nuwakot</strong>, AVAYA Engineering Consultancy bridges rigorous structural engineering with clear architectural visualization and transparent municipal compliance.
+          </p>
+          <p class="text-slate-600 text-base leading-relaxed">
+            Every drawing package, 3D visualization, BOQ estimate, and collateral valuation report is prepared under strict adherence to the <strong class="text-navy-900 font-semibold">Nepal National Building Code (NBC)</strong> and local municipal bylaws.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-7 border border-navy-800 shadow-lg">
+            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-5">
+              <div>
+                <span class="font-mono text-[11px] uppercase tracking-wider text-brass-400 block">Practice Dossier</span>
+                <span class="font-display font-bold text-lg text-white">Engineering Standards</span>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-brass-500 text-navy-950 font-mono text-xs font-bold">NBC READY</span>
+            </div>
+            <dl class="space-y-3.5 text-sm">
+              <div class="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                <dt class="text-slate-400">Primary Office</dt>
+                <dd class="font-semibold text-right">Bidur-6, Nuwakot, Nepal</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                <dt class="text-slate-400">Regulatory Body</dt>
+                <dd class="font-semibold text-right">Nepal Engineering Council (NEC)</dd>
+              </div>
+              <div class="flex justify-between gap-4 border-b border-white/10 pb-2.5">
+                <dt class="text-slate-400">Municipal Coverage</dt>
+                <dd class="font-semibold text-right">Bidur &amp; Nuwakot District</dd>
+              </div>
+              <div class="flex justify-between gap-4">
+                <dt class="text-slate-400">Valuation Compliance</dt>
+                <dd class="font-semibold text-right">Commercial Bank Norms</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Credential Cards -->
+      <div id="credentials" class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-navy-900">
+          <span class="font-mono text-xs font-bold text-brass-600 uppercase">Accreditation 01</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mt-1 mb-2">NEC Affiliation</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Led by engineers registered with the <strong class="text-navy-900">Nepal Engineering Council (NEC)</strong>, guaranteeing professional accountability and certified engineering sign-off.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-brass-500">
+          <span class="font-mono text-xs font-bold text-brass-600 uppercase">Accreditation 02</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mt-1 mb-2">Municipal Licensing</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Officially licensed to prepare, submit, and certify architectural and structural building permit drawings (<strong class="text-navy-900">Naksa Pass</strong>) under local municipal bylaws.
+          </p>
+        </div>
+        <div class="bg-white rounded-xl border border-slate-200 p-6 border-l-4 border-l-navy-900">
+          <span class="font-mono text-xs font-bold text-brass-600 uppercase">Accreditation 03</span>
+          <h3 class="font-display font-bold text-lg text-navy-900 mt-1 mb-2">Bank Valuation Standards</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Qualified to conduct technical site verification, cadastral checks, and fair market &amp; distress valuation reports accepted by commercial banks.
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       7. CONTACT & CONSULTATION SECTION
+       ========================================================= -->
+  <section id="contact" class="py-16 sm:py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="max-w-2xl mx-auto text-center mb-12 reveal">
+        <div class="inline-flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-brass-600 mb-3">
+          <span class="w-6 h-0.5 bg-brass-500"></span>
+          <span>Engineering Desk</span>
+          <span class="w-6 h-0.5 bg-brass-500"></span>
+        </div>
+        <h2 class="font-display font-extrabold text-2xl sm:text-4xl text-navy-900 tracking-tight mb-3">
+          Schedule an Engineering Consultation
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base">
+          Reach out for Naksa Pass drawings, 3D architectural renders, BOQ cost estimates, property valuation, or site supervision in Bidur and Nuwakot.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden grid grid-cols-1 lg:grid-cols-12 reveal">
+
+        <!-- Left Navy Office Panel -->
+        <div class="lg:col-span-5 bg-navy-900 text-white p-7 sm:p-9 flex flex-col justify-between relative">
+          <div class="absolute top-0 left-0 right-0 h-1.5 bg-brass-500"></div>
+
+          <div>
+            <span class="inline-block font-mono text-[11px] font-bold uppercase tracking-widest text-brass-400 bg-white/10 px-3 py-1 rounded mb-4">
+              Office &amp; Direct Contact
+            </span>
+            <h3 class="font-display font-extrabold text-2xl text-white mb-2">
+              AVAYA Engineering Consultancy
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-7">
+              Visit our Bidur-6 office or submit your project brief online for direct email dispatch to our engineering desk.
+            </p>
+
+            <div class="space-y-5 text-sm">
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-navy-800 border border-white/15 flex items-center justify-center shrink-0 text-brass-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Office Location</span>
+                  <span class="font-semibold text-white">Bidur-6, Nuwakot, Bagmati Province, Nepal</span>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-navy-800 border border-white/15 flex items-center justify-center shrink-0 text-brass-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                  </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Official Email</span>
+                  <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                    <a href="mailto:ava.eng.cons@gmail.com" class="font-semibold text-white hover:text-brass-400 transition-colors break-all">
+                      ava.eng.cons@gmail.com
+                    </a>
+                    <button id="copy-email-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-xs font-semibold text-slate-200 transition-colors">
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3.5">
+                <div class="w-9 h-9 rounded-lg bg-navy-800 border border-white/15 flex items-center justify-center shrink-0 text-brass-400">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="font-mono text-[11px] uppercase tracking-wider text-slate-400 block">Working Hours</span>
+                  <span class="font-semibold text-white">Sunday &ndash; Friday, 10:00 AM &ndash; 5:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- OpenStreetMap Embed -->
+          <div class="mt-8 pt-6 border-t border-white/15">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-2 font-mono">
+              <span>Bidur-6, Nuwakot</span>
+              <a href="https://www.openstreetmap.org/?mlat=27.9140&amp;mlon=85.1430#map=15/27.9140/85.1430" target="_blank" rel="noopener noreferrer" class="text-brass-400 hover:text-white underline">
+                Open Map &rarr;
+              </a>
+            </div>
+            <div class="rounded-xl overflow-hidden border border-white/15 h-44 bg-navy-800">
+              <iframe
+                title="Map showing Bidur-6, Nuwakot, Nepal"
+                src="https://www.openstreetmap.org/export/embed.html?bbox=85.1250%2C27.9000%2C85.1610%2C27.9280&amp;layer=mapnik&amp;marker=27.9140%2C85.1430"
+                class="w-full h-full border-0"
+                loading="lazy">
+              </iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Form -->
+        <div class="lg:col-span-7 p-7 sm:p-10 bg-white">
+          <div id="consultation-form-wrapper">
+            <h3 class="font-display font-bold text-xl sm:text-2xl text-navy-900 mb-2">
+              Request a Service Quote or Site Visit
+            </h3>
+            <p class="text-sm text-slate-600 mb-6">
+              Select your required engineering service and provide your plot or building details for an immediate formatted email draft.
+            </p>
+
+            <form id="consultation-form" novalidate class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="full-name" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 mb-2">
+                    Full Name <span class="text-brass-600">*</span>
+                  </label>
+                  <input type="text" id="full-name" required placeholder="e.g., Ramesh Adhikari" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15" />
+                </div>
+
+                <div>
+                  <label for="contact-info" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 mb-2">
+                    Phone or Email <span class="text-brass-600">*</span>
+                  </label>
+                  <input type="text" id="contact-info" required placeholder="e.g., 98XXXXXXXX or email" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="service-required" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 mb-2">
+                    Service Required <span class="text-brass-600">*</span>
+                  </label>
+                  <select id="service-required" class="w-full px-4 py-3 rounded-xl border border-slate-300 bg-white text-sm text-slate-900 focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15">
+                    <option value="Municipal Building Drawing / Naksa Pass">Municipal Building Drawing / Naksa Pass</option>
+                    <option value="3D Exterior / Interior Rendering">3D Exterior / Interior Rendering</option>
+                    <option value="Cost Estimation / BOQ">Cost Estimation / BOQ</option>
+                    <option value="Property Valuation">Property Valuation</option>
+                    <option value="Construction Supervision">Construction Supervision</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="site-location" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 mb-2">
+                    Site / Property Location
+                  </label>
+                  <input type="text" id="site-location" placeholder="e.g., Bidur-4, Battar, Nuwakot" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15" />
+                </div>
+              </div>
+
+              <div>
+                <label for="project-details" class="block font-mono text-[11px] font-bold uppercase tracking-wider text-navy-900 mb-2">
+                  Project Details <span class="text-brass-600">*</span>
+                </label>
+                <textarea id="project-details" rows="4" required placeholder="Share your plot size (Aana/Ropani), planned storeys, 3D visualization scope, BOQ requirement, or bank valuation purpose..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:border-navy-800 focus:ring-2 focus:ring-navy-800/15 resize-y"></textarea>
+              </div>
+
+              <p id="form-error-msg" class="hidden text-sm font-medium text-red-700 bg-red-50 border border-red-200 rounded-lg px-4 py-2.5">
+                Please fill in your Full Name, Phone/Email, and Project Details before submitting.
+              </p>
+
+              <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm sm:text-base px-8 py-3.5 rounded-xl border-b-2 border-brass-500 shadow-md transition-all">
+                <span>Prepare Consultation Inquiry</span>
+                <svg class="w-4 h-4 text-brass-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </button>
+            </form>
+          </div>
+
+          <!-- Confirmation Summary Panel -->
+          <div id="consultation-confirmation" class="hidden py-2">
+            <div class="rounded-2xl bg-paper border border-slate-200 p-6 sm:p-8">
+              <div class="w-11 h-11 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center mb-4">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </div>
+              <h3 class="font-display font-extrabold text-xl text-navy-900 mb-2">
+                Consultation Summary Ready
+              </h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-5">
+                Thank you, <strong id="confirm-name" class="text-navy-900"></strong>. Launch your email client below to dispatch this pre-formatted inquiry directly to <strong class="text-navy-900">ava.eng.cons@gmail.com</strong>.
+              </p>
+
+              <div class="bg-white rounded-xl border border-slate-200 p-4 text-xs sm:text-sm space-y-2 mb-6">
+                <div><span class="font-bold text-navy-900">Service:</span> <span id="confirm-service" class="text-slate-700"></span></div>
+                <div><span class="font-bold text-navy-900">Contact:</span> <span id="confirm-contact" class="text-slate-700"></span></div>
+                <div><span class="font-bold text-navy-900">Location:</span> <span id="confirm-location" class="text-slate-700"></span></div>
+                <div><span class="font-bold text-navy-900">Details:</span> <span id="confirm-details" class="text-slate-700"></span></div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <a id="mailto-launch-btn" href="mailto:ava.eng.cons@gmail.com" class="inline-flex items-center justify-center gap-2 bg-navy-900 hover:bg-navy-800 text-white font-display font-bold text-sm px-6 py-3.5 rounded-xl border-b-2 border-brass-500 shadow transition-all">
+                  <span>Send via Email App</span>
+                </a>
+                <button id="reset-form-btn" type="button" class="inline-flex items-center justify-center px-5 py-3.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-navy-900 font-display font-bold text-sm transition-colors">
+                  Edit Inquiry
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       8. FOOTER (Uses attached logo inside matching #F9F9F7 plate)
+       ========================================================= -->
+  <footer class="bg-navy-950 text-slate-300 border-t-4 border-brass-500">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+
+        <!-- Brand Logo Plate -->
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-block bg-[#F9F9F7] rounded-xl px-4 py-3 mb-4 shadow-md border border-white/10 focus:outline-none">
+            <img
+              src="assets/avaya-logo.jpg"
+              alt="AVAYA Engineering Consultancy Logo"
+              width="1024"
+              height="764"
+              class="avaya-logo-img h-24 sm:h-28"
+            />
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            NEC-affiliated engineering consultancy delivering Municipal Building Drawings (Naksa Pass), 3D Exterior/Interior Rendering, Cost Estimation &amp; BOQ, Bank Property Valuation, and Construction Supervision across Nuwakot.
+          </p>
+        </div>
+
+        <!-- Quick Navigation -->
+        <div class="md:col-span-3">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="text-slate-400 hover:text-brass-400 transition-colors">Engineering Services (5)</a></li>
+            <li><a href="#plans" class="text-slate-400 hover:text-brass-400 transition-colors">Sample Building Plans</a></li>
+            <li><a href="#renders" class="text-slate-400 hover:text-brass-400 transition-colors">3D Model Renders</a></li>
+            <li><a href="#boq-process" class="text-slate-400 hover:text-brass-400 transition-colors">BOQ Explorer &amp; Process</a></li>
+            <li><a href="#about" class="text-slate-400 hover:text-brass-400 transition-colors">Practice &amp; Credentials</a></li>
+            <li><a href="#contact" class="text-slate-400 hover:text-brass-400 transition-colors">Schedule Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact Details -->
+        <div class="md:col-span-4">
+          <h4 class="font-display font-bold text-sm uppercase tracking-wider text-white mb-4">Office Information</h4>
+          <ul class="space-y-3 text-sm text-slate-400">
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+              <span>Bidur-6, Nuwakot, Bagmati Province, Nepal</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+              <a href="mailto:ava.eng.cons@gmail.com" class="hover:text-white transition-colors">ava.eng.cons@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+              <span>Sunday &ndash; Friday, 10:00 AM &ndash; 5:00 PM</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-brass-500 mt-2 shrink-0"></span>
+              <span>NEC Affiliated &bull; Municipal Licensed</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year">2026</span> AVAYA Engineering Consultancy. All rights reserved.</p>
+        <p class="font-mono">Bidur-6, Nuwakot &bull; Civil, Architectural, 3D BIM &amp; Valuation</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       FULLSCREEN BLUEPRINT MODAL
+       ========================================================= -->
+  <div id="plan-modal" class="hidden fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-sm p-4 sm:p-6 flex flex-col" role="dialog" aria-modal="true" aria-label="Expanded Building Plan Viewer">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-white/15 text-white">
+      <div>
+        <span id="modal-plan-code" class="font-mono text-xs text-brass-400 font-bold uppercase">Sheet A-01</span>
+        <h3 id="modal-plan-title" class="font-display font-bold text-lg">Ground Floor Plan</h3>
+      </div>
+      <button id="close-plan-modal" type="button" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold">
+        CLOSE [ESC]
+      </button>
+    </div>
+    <div id="modal-plan-stage" class="flex-1 flex items-center justify-center overflow-auto cad-blueprint-surface rounded-xl border border-white/15 p-4">
+      <!-- Cloned SVG inserted dynamically -->
+    </div>
+  </div>
+
+  <!-- =========================================================
+       3D RENDER LIGHTBOX MODAL
+       ========================================================= -->
+  <div id="render-lightbox" class="hidden fixed inset-0 z-50 bg-navy-950/95 backdrop-blur-sm p-4 sm:p-8 flex items-center justify-center" role="dialog" aria-modal="true" aria-label="3D Render Lightbox">
+    <div class="max-w-5xl w-full bg-navy-900 rounded-2xl border border-white/15 overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/10 text-white">
+        <span id="lightbox-tag" class="font-mono text-xs text-brass-400 font-bold uppercase">EXTERIOR 3D</span>
+        <button id="close-lightbox" type="button" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-white font-mono text-xs font-bold">
+          CLOSE [ESC]
+        </button>
+      </div>
+      <div class="bg-black aspect-[16/9] relative">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain" />
+      </div>
+      <div class="px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-white">
+        <div>
+          <h4 id="lightbox-title" class="font-display font-bold text-base sm:text-lg"></h4>
+          <p id="lightbox-caption" class="text-xs sm:text-sm text-slate-300 mt-0.5"></p>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="lightbox-prev" type="button" class="px-3.5 py-2 rounded-lg bg-white/10 hover:bg-white/20 font-mono text-xs font-semibold">&larr; Prev</button>
+          <button id="lightbox-next" type="button" class="px-3.5 py-2 rounded-lg bg-brass-500 hover:bg-brass-400 text-navy-950 font-mono text-xs font-bold">Next &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE JAVASCRIPT
+       ========================================================= -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Dynamic year
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // 1. Mobile Drawer Toggle
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const iconOpen = document.getElementById('menu-icon-open');
+      const iconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        const shouldClose = forceClose || isOpen;
+        mobileMenu.classList.toggle('hidden', shouldClose);
+        iconOpen.classList.toggle('hidden', !shouldClose);
+        iconClose.classList.toggle('hidden', shouldClose);
+        mobileMenuBtn.setAttribute('aria-expanded', String(!shouldClose));
+      }
+
+      if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+      mobileNavLinks.forEach(link => link.addEventListener('click', () => toggleMobileMenu(true)));
+
+      // 2. Toast Notification
+      const toastEl = document.getElementById('toast-notification');
+      const toastMsgEl = document.getElementById('toast-message');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl || !toastMsgEl) return;
+        toastMsgEl.textContent = msg;
+        toastEl.classList.remove('opacity-0', 'translate-y-3', 'pointer-events-none');
+        toastEl.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.add('opacity-0', 'translate-y-3', 'pointer-events-none');
+          toastEl.classList.remove('opacity-100', 'translate-y-0');
+        }, 3000);
+      }
+
+      // 3. Interactive Building Plan Sheet Switcher & Layer Toggles
+      const planSheetsData = {
+        ground: {
+          code: 'Sheet A-01',
+          svgNo: 'A-01',
+          svgTitle: 'GROUND FLOOR PLAN',
+          heading: 'Ground Floor Architectural Plan',
+          desc: 'Open-plan living and dining bay paired with a covered 13\'-0" x 19\'-0" car porch, ground-floor guest suite, and double-flight staircase compliant with Bidur municipal setbacks.',
+          col1: 'Space / Room',
+          col2: 'Dimensions',
+          rows: [
+            ['Living Hall', '13\'-0" × 11\'-0"'],
+            ['Dining Zone', '13\'-0" × 8\'-0"'],
+            ['Modular Kitchen', '13\'-0" × 11\'-0"'],
+            ['Guest Bedroom', '13\'-0" × 11\'-0"'],
+            ['Foyer & Puja Niche', '12\'-0" × 11\'-0"'],
+            ['Common Bath', '7\'-6" × 5\'-0"'],
+            ['Covered Car Porch', '13\'-0" × 19\'-0"'],
+            ['Ground Plinth Area', '1,380 sq.ft']
+          ]
+        },
+        first: {
+          code: 'Sheet A-02',
+          svgNo: 'A-02',
+          svgTitle: 'FIRST FLOOR PLAN',
+          heading: 'First Floor Architectural Plan',
+          desc: 'Private upper family zone aligned over the ground RCC column grid, featuring a master suite opening onto a wide terrace over the car porch plus two additional bedrooms.',
+          col1: 'Space / Room',
+          col2: 'Dimensions',
+          rows: [
+            ['Master Suite', '13\'-0" × 13\'-6"'],
+            ['Attached Bath', '7\'-6" × 5\'-0"'],
+            ['Bedroom 02', '13\'-0" × 11\'-0"'],
+            ['Bedroom 03', '13\'-0" × 11\'-0"'],
+            ['Lounge / Study', '12\'-0" × 11\'-0"'],
+            ['Common Bath', '7\'-6" × 5\'-0"'],
+            ['Open Front Terrace', '13\'-0" × 11\'-0"'],
+            ['First Floor Area', '1,290 sq.ft']
+          ]
+        },
+        structural: {
+          code: 'Sheet S-01',
+          svgNo: 'S-01',
+          svgTitle: 'COLUMN & FOOTING GRID',
+          heading: 'Structural Column & Foundation Layout',
+          desc: 'NBC 105:2020 Seismic Zone V moment-resisting RCC frame on Grids A–D × 1–4 with stepped isolated footings, plinth tie-beams, and M20/Fe500 concrete-steel specs.',
+          col1: 'Element',
+          col2: 'Specification',
+          rows: [
+            ['Column C1 (Perimeter)', '12" × 12" (300×300mm)'],
+            ['Column C2 (Central Core)', '14" × 14" (350×350mm)'],
+            ['Footing F1 (12 Nos.)', '5\'-6" × 5\'-6" Stepped'],
+            ['Footing F2 (4 Nos.)', '6\'-6" × 6\'-6" Stepped'],
+            ['Plinth Tie-Beam TB-1', '9" × 12" (M20 / Fe500)'],
+            ['Central Tie-Beam TB-2', '9" × 14" (M20 / Fe500)'],
+            ['Concrete / Rebar Grade', 'M20 Mix / Fe500 TMT'],
+            ['Soil SBC Assumed', '150 kN/m²']
+          ]
+        }
+      };
+
+      let activeSheet = 'ground';
+      const tabButtons = document.querySelectorAll('.plan-tab-btn');
+      const sheetGroups = {
+        ground: document.getElementById('sheet-ground'),
+        first: document.getElementById('sheet-first'),
+        structural: document.getElementById('sheet-structural')
+      };
+
+      function renderPlanSheet(sheetKey) {
+        activeSheet = sheetKey;
+        const data = planSheetsData[sheetKey];
+        if (!data) return;
+
+        // Toggle SVG groups
+        Object.keys(sheetGroups).forEach(k => {
+          if (sheetGroups[k]) sheetGroups[k].classList.toggle('hidden', k !== sheetKey);
+        });
+
+        // Update active button state
+        tabButtons.forEach(btn => {
+          const isActive = btn.getAttribute('data-sheet') === sheetKey;
+          btn.classList.toggle('bg-brass-500', isActive);
+          btn.classList.toggle('text-navy-950', isActive);
+          btn.classList.toggle('shadow', isActive);
+          btn.classList.toggle('bg-navy-800', !isActive);
+          btn.classList.toggle('text-slate-200', !isActive);
+        });
+
+        // Update SVG title block & right-hand schedule panel
+        document.getElementById('svg-sheet-no').textContent = data.svgNo;
+        document.getElementById('svg-sheet-title').textContent = data.svgTitle;
+        document.getElementById('panel-sheet-code').textContent = data.code;
+        document.getElementById('panel-sheet-heading').textContent = data.heading;
+        document.getElementById('panel-sheet-desc').textContent = data.desc;
+        document.getElementById('schedule-col-1').textContent = data.col1;
+        document.getElementById('schedule-col-2').textContent = data.col2;
+
+        const rowsContainer = document.getElementById('plan-schedule-rows');
+        rowsContainer.innerHTML = data.rows.map(([label, val], idx) => `
+          <div class="px-4 py-2.5 flex items-center justify-between gap-2 ${idx === data.rows.length - 1 ? 'bg-white/5 font-bold text-brass-400' : 'text-slate-200'}">
+            <span>${label}</span>
+            <span class="${idx === data.rows.length - 1 ? 'text-brass-400' : 'text-sky-300'}">${val}</span>
+          </div>
+        `).join('');
+      }
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => renderPlanSheet(btn.getAttribute('data-sheet')));
+      });
+      renderPlanSheet('ground');
+
+      // CAD Layer Visibility Toggles
+      document.querySelectorAll('.cad-layer-toggle').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const cls = chk.getAttribute('data-layer');
+          document.querySelectorAll(`#cad-blueprint-svg .${cls}`).forEach(el => {
+            el.classList.toggle('cad-hidden', !chk.checked);
+          });
+        });
+      });
+
+      // Fullscreen Plan Modal
+      const planModal = document.getElementById('plan-modal');
+      const modalPlanStage = document.getElementById('modal-plan-stage');
+      const fullscreenPlanBtn = document.getElementById('fullscreen-plan-btn');
+      const closePlanModalBtn = document.getElementById('close-plan-modal');
+
+      function openPlanModal() {
+        const origSvg = document.getElementById('cad-blueprint-svg');
+        const data = planSheetsData[activeSheet];
+        document.getElementById('modal-plan-code').textContent = data.code;
+        document.getElementById('modal-plan-title').textContent = data.heading;
+        const clone = origSvg.cloneNode(true);
+        clone.removeAttribute('id');
+        clone.classList.remove('max-h-[560px]');
+        clone.classList.add('w-full', 'max-w-6xl', 'h-auto');
+        modalPlanStage.innerHTML = '';
+        modalPlanStage.appendChild(clone);
+        planModal.classList.remove('hidden');
+      }
+
+      function closePlanModal() {
+        planModal.classList.add('hidden');
+      }
+
+      if (fullscreenPlanBtn) fullscreenPlanBtn.addEventListener('click', openPlanModal);
+      if (closePlanModalBtn) closePlanModalBtn.addEventListener('click', closePlanModal);
+
+      // 4. 3D Renders Gallery Filter & Lightbox
+      const renderFilterBtns = document.querySelectorAll('.render-filter-btn');
+      const renderCards = document.querySelectorAll('.render-card');
+
+      renderFilterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          renderFilterBtns.forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-navy-900', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-slate-700', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+          });
+          renderCards.forEach(card => {
+            const match = filter === 'all' || card.getAttribute('data-category') === filter;
+            card.classList.toggle('hidden', !match);
+          });
+        });
+      });
+
+      const lightboxItems = [
+        {
+          src: 'assets/render-residential-exterior.jpg',
+          tag: 'EXTERIOR 3D • RESIDENTIAL',
+          title: '2.5-Storey Hillside Villa — Nuwakot Model',
+          caption: '2,670 sq.ft built-up area | RCC frame with stone cladding, timber soffit lighting, frameless glass railings, and covered car porch.'
+        },
+        {
+          src: 'assets/render-bim-cutaway.jpg',
+          tag: '3D BIM MODEL • STRUCTURAL + ARCH',
+          title: '3D BIM Structural & Architectural Cutaway',
+          caption: 'Stepped isolated foundation, exposed RCC column-beam grid with rebar dowels, vertical stair core, and interior floor coordination.'
+        },
+        {
+          src: 'assets/render-commercial-exterior.jpg',
+          tag: 'EXTERIOR 3D • COMMERCIAL',
+          title: 'Mixed-Use Commercial & Bank Complex',
+          caption: 'Double-height glazed retail/banking podium, cantilevered office tiers with vertical timber sun louvers, and landscaped rooftop terrace.'
+        },
+        {
+          src: 'assets/render-interior-living.jpg',
+          tag: 'INTERIOR 3D • LIVING & STAIRCASE',
+          title: 'Contemporary Living, Dining & Staircase Core',
+          caption: 'Recessed cove ceiling lighting, natural travertine feature wall, timber-and-glass open-riser staircase, and mountain daylighting.'
+        }
+      ];
+
+      let currentLightboxIdx = 0;
+      const lightboxEl = document.getElementById('render-lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbTag = document.getElementById('lightbox-tag');
+      const lbTitle = document.getElementById('lightbox-title');
+      const lbCaption = document.getElementById('lightbox-caption');
+
+      function showLightbox(idx) {
+        currentLightboxIdx = (idx + lightboxItems.length) % lightboxItems.length;
+        const item = lightboxItems[currentLightboxIdx];
+        lbImg.src = item.src;
+        lbImg.alt = item.title;
+        lbTag.textContent = item.tag;
+        lbTitle.textContent = item.title;
+        lbCaption.textContent = item.caption;
+        lightboxEl.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.open-lightbox').forEach(el => {
+        el.addEventListener('click', () => showLightbox(parseInt(el.getAttribute('data-index'), 10)));
+      });
+      document.getElementById('close-lightbox').addEventListener('click', () => lightboxEl.classList.add('hidden'));
+      document.getElementById('lightbox-prev').addEventListener('click', () => showLightbox(currentLightboxIdx - 1));
+      document.getElementById('lightbox-next').addEventListener('click', () => showLightbox(currentLightboxIdx + 1));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          planModal.classList.add('hidden');
+          lightboxEl.classList.add('hidden');
+        } else if (!lightboxEl.classList.contains('hidden')) {
+          if (e.key === 'ArrowLeft') showLightbox(currentLightboxIdx - 1);
+          if (e.key === 'ArrowRight') showLightbox(currentLightboxIdx + 1);
+        }
+      });
+
+      // 5. Interactive BOQ / Cost Estimation Explorer
+      const boqData = {
+        standard: {
+          totalLabel: 'Est. NPR 93.45 Lakhs',
+          rateLabel: '(~NPR 3,500 / sq.ft)',
+          cost: [
+            { name: '01. Earthwork & RCC Substructure (Footing + Tie Beam)', pct: 18, amount: 'NPR 16.82 Lakhs' },
+            { name: '02. RCC Superstructure (Columns, Beams, Slabs & Stair)', pct: 32, amount: 'NPR 29.90 Lakhs' },
+            { name: '03. Brick Masonry, Plaster & Waterproofing', pct: 16, amount: 'NPR 14.95 Lakhs' },
+            { name: '04. Flooring, Doors, Aluminum Windows & Painting', pct: 22, amount: 'NPR 20.56 Lakhs' },
+            { name: '05. Electrical, Plumbing & Sanitary MEP Works', pct: 12, amount: 'NPR 11.22 Lakhs' }
+          ],
+          materials: [
+            { item: 'OPC / PPC Cement (Grade 43/53)', qty: '~1,120 Bags', note: 'Substructure, RCC frame, brickwork & plaster' },
+            { item: 'TMT Steel Reinforcement (Fe500)', qty: '~10.2 MT', note: 'NBC 105 seismic detailing (approx. 3.8 kg/sq.ft)' },
+            { item: 'Machine-Crushed Aggregate (10–20mm)', qty: '~3,650 cu.ft', note: 'M20 concrete slab, column & foundation pours' },
+            { item: 'Washed River Sand', qty: '~4,800 cu.ft', note: 'Concreting, masonry mortar & plaster' },
+            { item: 'Local Chimney Bricks (1st Class)', qty: '~54,000 Nos.', note: '9" outer walls & 4.5" internal partitions' }
+          ]
+        },
+        premium: {
+          totalLabel: 'Est. NPR 114.80 Lakhs',
+          rateLabel: '(~NPR 4,300 / sq.ft)',
+          cost: [
+            { name: '01. Earthwork & RCC Substructure (Footing + Tie Beam)', pct: 15, amount: 'NPR 17.22 Lakhs' },
+            { name: '02. RCC Superstructure (Columns, Beams, Slabs & Cantilever)', pct: 27, amount: 'NPR 31.00 Lakhs' },
+            { name: '03. AAC / Brick Masonry, Cladding Stone & Plaster', pct: 16, amount: 'NPR 18.37 Lakhs' },
+            { name: '04. Marble/Hardwood Flooring, UPVC/Toughened Glass & False Ceiling', pct: 28, amount: 'NPR 32.14 Lakhs' },
+            { name: '05. Concealed MEP, Solar Backup & Modular Sanitary Fixtures', pct: 14, amount: 'NPR 16.07 Lakhs' }
+          ],
+          materials: [
+            { item: 'OPC / PPC Cement (Grade 53)', qty: '~1,150 Bags', note: 'Structural frame, terrazzo bedding & stone cladding' },
+            { item: 'TMT Steel Reinforcement (Fe500D)', qty: '~10.8 MT', note: 'Enhanced cantilever balcony & seismic confinement' },
+            { item: 'Machine-Crushed Aggregate (10–20mm)', qty: '~3,750 cu.ft', note: 'M20 / M25 structural concreting' },
+            { item: 'Natural Facade Stone & Travertine', qty: '~680 sq.ft', note: 'Exterior staircase pillar & living feature wall' },
+            { item: 'Tempered Glass Balustrades & UPVC Frames', qty: '~520 sq.ft', note: 'Front balconies, porch overhang & double-glazed windows' }
+          ]
+        }
+      };
+
+      let activeTier = 'standard';
+      let activeBoqView = 'cost';
+
+      function renderBoq() {
+        const tier = boqData[activeTier];
+        document.getElementById('boq-header-total').innerHTML = `${tier.totalLabel} <span class="text-xs font-mono font-normal text-slate-300">${tier.rateLabel}</span>`;
+        const container = document.getElementById('boq-table-body');
+
+        if (activeBoqView === 'cost') {
+          container.innerHTML = tier.cost.map(row => `
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm mb-1.5">
+                <span class="font-semibold text-navy-900">${row.name}</span>
+                <span class="font-mono font-bold text-navy-800">${row.amount} <span class="text-slate-400 font-normal">(${row.pct}%)</span></span>
+              </div>
+              <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-navy-800 to-brass-500 rounded-full" style="width: ${row.pct}%"></div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          container.innerHTML = `
+            <div class="divide-y divide-slate-200 border border-slate-200 rounded-xl bg-white overflow-hidden">
+              ${tier.materials.map(m => `
+                <div class="px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5">
+                  <div>
+                    <div class="font-semibold text-sm text-navy-900">${m.item}</div>
+                    <div class="text-xs text-slate-500">${m.note}</div>
+                  </div>
+                  <div class="font-mono font-bold text-sm text-brass-600 shrink-0">${m.qty}</div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        }
+      }
+
+      document.querySelectorAll('.boq-tier-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeTier = btn.getAttribute('data-tier');
+          document.querySelectorAll('.boq-tier-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-navy-900', active);
+            b.classList.toggle('text-white', active);
+            b.classList.toggle('bg-white', !active);
+            b.classList.toggle('text-navy-900', !active);
+            b.classList.toggle('border', !active);
+            b.classList.toggle('border-slate-200', !active);
+          });
+          renderBoq();
+        });
+      });
+
+      document.querySelectorAll('.boq-view-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeBoqView = btn.getAttribute('data-boqview');
+          document.querySelectorAll('.boq-view-btn').forEach(b => {
+            const active = b === btn;
+            b.classList.toggle('bg-brass-500', active);
+            b.classList.toggle('text-navy-950', active);
+            b.classList.toggle('text-slate-300', !active);
+          });
+          renderBoq();
+        });
+      });
+      renderBoq();
+
+      // 6. Copy Email Button
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'ava.eng.cons@gmail.com';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).then(() => showToast('Email copied: ' + email)).catch(() => showToast('Email: ' + email));
+          } else {
+            const tmp = document.createElement('textarea');
+            tmp.value = email;
+            document.body.appendChild(tmp);
+            tmp.select();
+            try { document.execCommand('copy'); showToast('Email copied: ' + email); } catch { showToast('Email: ' + email); }
+            document.body.removeChild(tmp);
+          }
+        });
+      }
+
+      // 7. Service Pre-selection & Smooth Scroll to Consultation Form
+      const serviceDropdown = document.getElementById('service-required');
+      const contactSection = document.getElementById('contact');
+      const formWrapper = document.getElementById('consultation-form-wrapper');
+      const confirmWrapper = document.getElementById('consultation-confirmation');
+
+      document.querySelectorAll('.service-select-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const selected = btn.getAttribute('data-service');
+          if (formWrapper && confirmWrapper) {
+            confirmWrapper.classList.add('hidden');
+            formWrapper.classList.remove('hidden');
+          }
+          if (serviceDropdown && selected) {
+            serviceDropdown.value = selected;
+            serviceDropdown.classList.remove('highlight-pulse');
+            void serviceDropdown.offsetWidth;
+            serviceDropdown.classList.add('highlight-pulse');
+          }
+          if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+          showToast('Selected: ' + selected);
+        });
+      });
+
+      // 8. Consultation Form Validation & Mailto Builder
+      const consultationForm = document.getElementById('consultation-form');
+      const formErrorMsg = document.getElementById('form-error-msg');
+      const mailtoBtn = document.getElementById('mailto-launch-btn');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+
+      if (consultationForm) {
+        consultationForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fullName = document.getElementById('full-name').value.trim();
+          const contactInfo = document.getElementById('contact-info').value.trim();
+          const serviceRequired = serviceDropdown.value;
+          const siteLocation = document.getElementById('site-location').value.trim() || 'Not specified';
+          const projectDetails = document.getElementById('project-details').value.trim();
+
+          if (!fullName || !contactInfo || !projectDetails) {
+            formErrorMsg.classList.remove('hidden');
+            return;
+          }
+          formErrorMsg.classList.add('hidden');
+
+          document.getElementById('confirm-name').textContent = fullName;
+          document.getElementById('confirm-service').textContent = serviceRequired;
+          document.getElementById('confirm-contact').textContent = contactInfo;
+          document.getElementById('confirm-location').textContent = siteLocation;
+          document.getElementById('confirm-details').textContent = projectDetails;
+
+          const subject = encodeURIComponent(`Consultation Inquiry: ${serviceRequired} - ${fullName}`);
+          const body =
+            `Hello AVAYA Engineering Consultancy,\n\n` +
+            `I would like to request a consultation with the following details:\n\n` +
+            `- Full Name: ${fullName}\n` +
+            `- Phone/Email: ${contactInfo}\n` +
+            `- Service Required: ${serviceRequired}\n` +
+            `- Site Location: ${siteLocation}\n\n` +
+            `Project Details:\n${projectDetails}\n\n` +
+            `Best regards,\n${fullName}`;
+
+          mailtoBtn.setAttribute('href', `mailto:ava.eng.cons@gmail.com?subject=${subject}&body=${encodeURIComponent(body)}`);
+          formWrapper.classList.add('hidden');
+          confirmWrapper.classList.remove('hidden');
+        });
+      }
+
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', () => {
+          confirmWrapper.classList.add('hidden');
+          formWrapper.classList.remove('hidden');
+        });
+      }
+
+      // 9. Scroll Reveal Observer
+      const reveals = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(el => observer.observe(el));
+      } else {
+        reveals.forEach(el => el.classList.add('visible'));
+      }
+    });
+  </script>
+</body>
+</html>
